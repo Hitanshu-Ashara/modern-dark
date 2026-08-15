@@ -1,0 +1,9901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- =========================================================
+       CHUNK 01
+       FOUNDATION + NAVBAR + HERO
+  ========================================================== -->
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Dhyey Padia — Software Engineer building web applications, digital systems, dashboards and reliable software."
+  >
+
+  <meta
+    name="theme-color"
+    content="#050506"
+  >
+
+  <title>Dhyey Padia — Software Engineer</title>
+
+  <!-- Hugeicons -->
+  <script src="https://cdn.jsdelivr.net/npm/hugeicons@latest/dist/hugeicons.min.js"></script>
+
+
+  <style>
+
+    /* =========================================================
+       01. DESIGN TOKENS
+    ========================================================== */
+
+    :root {
+
+      --background-deep: #020203;
+      --background-base: #050506;
+      --background-elevated: #0a0a0c;
+
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+
+      --foreground: #EDEDEF;
+      --foreground-muted: #8A8F98;
+      --foreground-subtle: rgba(255, 255, 255, 0.60);
+
+      --accent: #5E6AD2;
+      --accent-bright: #6872D9;
+      --accent-glow: rgba(94, 106, 210, 0.30);
+
+      --border-default: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.10);
+      --border-accent: rgba(94, 106, 210, 0.30);
+
+      --success: #63D297;
+
+      --container-width: 1180px;
+
+      --radius-small: 10px;
+      --radius-medium: 14px;
+      --radius-large: 20px;
+      --radius-pill: 999px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --nav-height: 72px;
+    }
+
+
+    /* =========================================================
+       02. RESET
+    ========================================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--background-deep);
+    }
+
+
+    body {
+      min-height: 100vh;
+
+      background:
+        radial-gradient(
+          ellipse 100% 70% at 50% -15%,
+          rgba(94, 106, 210, 0.13),
+          transparent 65%
+        ),
+        linear-gradient(
+          180deg,
+          #08080c 0%,
+          var(--background-base) 35%,
+          var(--background-deep) 100%
+        );
+
+      color: var(--foreground);
+
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      line-height: 1.5;
+
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+
+      overflow-x: hidden;
+    }
+
+
+    body::before {
+      content: "";
+
+      position: fixed;
+      inset: 0;
+
+      pointer-events: none;
+
+      z-index: 9999;
+
+      opacity: 0.018;
+
+      background-image:
+        linear-gradient(
+          rgba(255, 255, 255, 0.7) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.7) 1px,
+          transparent 1px
+        );
+
+      background-size: 48px 48px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          black 0%,
+          transparent 85%
+        );
+    }
+
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    button {
+      border: 0;
+      font: inherit;
+    }
+
+
+    ::selection {
+      background: rgba(94, 106, 210, 0.35);
+      color: #ffffff;
+    }
+
+
+    /* =========================================================
+       03. GLOBAL UTILITIES
+    ========================================================== */
+
+    .container {
+      width: min(
+        var(--container-width),
+        calc(100% - 48px)
+      );
+
+      margin-inline: auto;
+    }
+
+
+    .icon {
+      width: 18px;
+      height: 18px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       04. AMBIENT BACKGROUND
+    ========================================================== */
+
+    .ambient-light {
+      position: fixed;
+
+      width: 900px;
+      height: 900px;
+
+      top: -500px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(94, 106, 210, 0.16) 0%,
+          rgba(94, 106, 210, 0.07) 30%,
+          transparent 70%
+        );
+
+      filter: blur(80px);
+
+      pointer-events: none;
+
+      z-index: -1;
+
+      animation:
+        ambientFloat 10s ease-in-out infinite alternate;
+    }
+
+
+    .ambient-light::after {
+      content: "";
+
+      position: absolute;
+
+      width: 500px;
+      height: 700px;
+
+      left: -500px;
+      top: 450px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(105, 85, 180, 0.08),
+          transparent 70%
+        );
+
+      filter: blur(80px);
+    }
+
+
+    @keyframes ambientFloat {
+
+      from {
+        transform:
+          translateX(-50%)
+          translateY(-20px)
+          scale(1);
+      }
+
+      to {
+        transform:
+          translateX(-50%)
+          translateY(35px)
+          scale(1.04);
+      }
+    }
+
+
+    /* =========================================================
+       05. NAVBAR
+    ========================================================== */
+
+    .navbar {
+      position: fixed;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: var(--nav-height);
+
+      z-index: 1000;
+
+      border-bottom:
+        1px solid transparent;
+
+      background:
+        rgba(5, 5, 6, 0.55);
+
+      backdrop-filter:
+        blur(18px);
+
+      -webkit-backdrop-filter:
+        blur(18px);
+
+      transition:
+        background 300ms var(--ease-out),
+        border-color 300ms var(--ease-out),
+        box-shadow 300ms var(--ease-out);
+    }
+
+
+    .navbar.scrolled {
+      background:
+        rgba(5, 5, 6, 0.82);
+
+      border-bottom-color:
+        var(--border-default);
+
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.18);
+    }
+
+
+    .nav-inner {
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+
+    /* =========================================================
+       06. LOGO
+    ========================================================== */
+
+    .logo {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 11px;
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      letter-spacing: -0.02em;
+    }
+
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border:
+        1px solid
+        var(--border-hover);
+
+      border-radius: 9px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.08),
+          rgba(255,255,255,0.025)
+        );
+
+      color: var(--foreground);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: -0.04em;
+
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 4px 14px rgba(0,0,0,0.2);
+    }
+
+
+    /* =========================================================
+       07. DESKTOP NAVIGATION
+    ========================================================== */
+
+    .nav-links {
+      display: flex;
+
+      align-items: center;
+
+      gap: 30px;
+    }
+
+
+    .nav-link {
+      position: relative;
+
+      color:
+        var(--foreground-muted);
+
+      font-size: 13px;
+
+      transition:
+        color 200ms ease;
+    }
+
+
+    .nav-link::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      bottom: -7px;
+
+      width: 100%;
+      height: 1px;
+
+      transform:
+        scaleX(0);
+
+      transform-origin:
+        right center;
+
+      background:
+        var(--accent);
+
+      transition:
+        transform 250ms var(--ease-out);
+    }
+
+
+    .nav-link:hover {
+      color:
+        var(--foreground);
+    }
+
+
+    .nav-link:hover::after {
+      transform:
+        scaleX(1);
+
+      transform-origin:
+        left center;
+    }
+
+
+    /* =========================================================
+       08. NAV CTA
+    ========================================================== */
+
+    .nav-cta {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      min-height: 36px;
+
+      padding:
+        0 13px;
+
+      border:
+        1px solid
+        var(--border-accent);
+
+      border-radius:
+        var(--radius-small);
+
+      background:
+        rgba(94, 106, 210, 0.10);
+
+      color:
+        #D7DAFF;
+
+      font-size: 13px;
+
+      font-weight: 500;
+
+      box-shadow:
+        0 0 20px
+        rgba(94,106,210,0.05);
+
+      transition:
+        background 200ms ease,
+        border-color 200ms ease,
+        transform 200ms var(--ease-out),
+        box-shadow 200ms ease;
+    }
+
+
+    .nav-cta:hover {
+      background:
+        rgba(94, 106, 210, 0.18);
+
+      border-color:
+        rgba(94,106,210,0.55);
+
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        0 0 24px
+        rgba(94,106,210,0.14);
+    }
+
+
+    .nav-cta .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+
+    /* =========================================================
+       09. MOBILE MENU BUTTON
+    ========================================================== */
+
+    .menu-button {
+      width: 40px;
+      height: 40px;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      border:
+        1px solid
+        var(--border-default);
+
+      border-radius:
+        var(--radius-small);
+
+      background:
+        var(--surface);
+
+      color:
+        var(--foreground);
+
+      cursor: pointer;
+
+      transition:
+        background 200ms ease,
+        border-color 200ms ease;
+    }
+
+
+    .menu-button:hover {
+      background:
+        var(--surface-hover);
+
+      border-color:
+        var(--border-hover);
+    }
+
+
+    /* =========================================================
+       10. HERO
+    ========================================================== */
+
+    .hero {
+      position: relative;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      padding:
+        calc(var(--nav-height) + 90px)
+        0
+        100px;
+
+      overflow: hidden;
+    }
+
+
+    .hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 720px;
+      height: 720px;
+
+      top: -320px;
+      left: 50%;
+
+      transform:
+        translateX(-50%);
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(94,106,210,0.12),
+          transparent 68%
+        );
+
+      filter:
+        blur(30px);
+
+      pointer-events: none;
+    }
+
+
+    .hero::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      height: 220px;
+
+      background:
+        linear-gradient(
+          to bottom,
+          transparent,
+          var(--background-deep)
+        );
+
+      pointer-events: none;
+    }
+
+
+    .hero-content {
+      position: relative;
+
+      z-index: 2;
+
+      max-width: 900px;
+    }
+
+
+    /* =========================================================
+       11. HERO STATUS
+    ========================================================== */
+
+    .hero-status {
+      width: fit-content;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      margin-bottom: 28px;
+
+      padding:
+        7px 11px;
+
+      border:
+        1px solid
+        var(--border-default);
+
+      border-radius:
+        var(--radius-pill);
+
+      background:
+        rgba(255,255,255,0.035);
+
+      color:
+        var(--foreground-muted);
+
+      font-size: 12px;
+
+      font-weight: 450;
+
+      box-shadow:
+        inset 0 1px 0
+        rgba(255,255,255,0.04);
+    }
+
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background:
+        var(--success);
+
+      box-shadow:
+        0 0 12px
+        rgba(99,210,151,0.55);
+    }
+
+
+    /* =========================================================
+       12. HERO HEADING
+    ========================================================== */
+
+    .hero-title {
+      max-width: 880px;
+
+      font-size:
+        clamp(52px, 8vw, 92px);
+
+      line-height:
+        0.98;
+
+      letter-spacing:
+        -0.065em;
+
+      font-weight:
+        650;
+    }
+
+
+    .hero-title .accent {
+      color:
+        var(--accent-bright);
+    }
+
+
+    .hero-title .muted {
+      color:
+        var(--foreground-muted);
+    }
+
+
+    /* =========================================================
+       13. HERO DESCRIPTION
+    ========================================================== */
+
+    .hero-description {
+      max-width: 650px;
+
+      margin-top: 28px;
+
+      color:
+        var(--foreground-muted);
+
+      font-size:
+        17px;
+
+      line-height:
+        1.7;
+
+      letter-spacing:
+        -0.012em;
+    }
+
+
+    /* =========================================================
+       14. HERO BUTTONS
+    ========================================================== */
+
+    .hero-actions {
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      margin-top: 36px;
+    }
+
+
+    .button {
+      min-height: 46px;
+
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 9px;
+
+      padding:
+        0 17px;
+
+      border:
+        1px solid
+        var(--border-default);
+
+      border-radius:
+        var(--radius-small);
+
+      background:
+        var(--surface);
+
+      color:
+        var(--foreground);
+
+      font-size: 13px;
+
+      font-weight: 550;
+
+      cursor: pointer;
+
+      transition:
+        transform 250ms var(--ease-out),
+        background 200ms ease,
+        border-color 200ms ease,
+        box-shadow 250ms ease;
+    }
+
+
+    .button:hover {
+      transform:
+        translateY(-3px);
+
+      background:
+        var(--surface-hover);
+
+      border-color:
+        var(--border-hover);
+    }
+
+
+    .button-primary {
+      background:
+        var(--accent);
+
+      border-color:
+        rgba(94,106,210,0.60);
+
+      color:
+        #ffffff;
+
+      box-shadow:
+        0 0 0 1px
+          rgba(94,106,210,0.15),
+        0 4px 10px
+          rgba(0,0,0,0.28),
+        0 10px 28px
+          rgba(94,106,210,0.18),
+        inset 0 1px 0
+          rgba(255,255,255,0.18);
+    }
+
+
+    .button-primary:hover {
+      background:
+        var(--accent-bright);
+
+      border-color:
+        rgba(104,114,217,0.75);
+
+      box-shadow:
+        0 0 0 1px
+          rgba(94,106,210,0.22),
+        0 6px 14px
+          rgba(0,0,0,0.32),
+        0 14px 34px
+          rgba(94,106,210,0.28),
+        inset 0 1px 0
+          rgba(255,255,255,0.20);
+    }
+
+
+    .button .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+
+    /* =========================================================
+       15. HERO META
+    ========================================================== */
+
+    .hero-meta {
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      margin-top: 22px;
+
+      color:
+        var(--foreground-subtle);
+
+      font-size: 11px;
+    }
+
+
+    .hero-meta-separator {
+      width: 3px;
+      height: 3px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.28);
+    }
+
+
+    /* =========================================================
+       16. HERO GRID DETAIL
+    ========================================================== */
+
+    .hero-grid {
+      position: absolute;
+
+      inset: auto 0 0;
+
+      height: 1px;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(255,255,255,0.07),
+          transparent
+        );
+    }
+
+
+    /* =========================================================
+       17. RESPONSIVE
+    ========================================================== */
+
+    @media (max-width: 800px) {
+
+      :root {
+        --nav-height: 68px;
+      }
+
+
+      .container {
+        width:
+          min(
+            100% - 32px,
+            var(--container-width)
+          );
+      }
+
+
+      .nav-links {
+        position: absolute;
+
+        top:
+          calc(100% + 8px);
+
+        left: 16px;
+        right: 16px;
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 3px;
+
+        padding: 8px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-medium);
+
+        background:
+          rgba(10,10,12,0.96);
+
+        backdrop-filter:
+          blur(22px);
+
+        -webkit-backdrop-filter:
+          blur(22px);
+
+        box-shadow:
+          0 20px 60px
+          rgba(0,0,0,0.45);
+      }
+
+
+      .nav-links.open {
+        display: flex;
+      }
+
+
+      .nav-link {
+        padding:
+          11px 12px;
+
+        border-radius:
+          8px;
+      }
+
+
+      .nav-link:hover {
+        background:
+          var(--surface);
+      }
+
+
+      .nav-link::after {
+        display: none;
+      }
+
+
+      .nav-cta {
+        justify-content:
+          center;
+
+        margin-top: 3px;
+      }
+
+
+      .menu-button {
+        display: inline-flex;
+      }
+
+
+      .hero {
+        min-height:
+          auto;
+
+        padding:
+          150px
+          0
+          120px;
+      }
+
+
+      .hero-title {
+        font-size:
+          clamp(48px, 14vw, 72px);
+      }
+
+
+      .hero-description {
+        font-size:
+          16px;
+
+        line-height:
+          1.65;
+      }
+
+
+      .hero-actions {
+        flex-direction:
+          column;
+
+        align-items:
+          stretch;
+
+        max-width:
+          320px;
+      }
+
+
+      .button {
+        width:
+          100%;
+      }
+
+    }
+
+
+    /* =========================================================
+       18. SMALL MOBILE
+    ========================================================== */
+
+    @media (max-width: 480px) {
+
+      .container {
+        width:
+          calc(100% - 28px);
+      }
+
+
+      .logo span:last-child {
+        font-size:
+          13px;
+      }
+
+
+      .hero {
+        padding-top:
+          135px;
+      }
+
+
+      .hero-status {
+        margin-bottom:
+          22px;
+      }
+
+
+      .hero-title {
+        font-size:
+          48px;
+
+        letter-spacing:
+          -0.055em;
+      }
+
+
+      .hero-description {
+        margin-top:
+          22px;
+
+        font-size:
+          15px;
+      }
+
+
+      .hero-meta {
+        flex-wrap:
+          wrap;
+
+        gap: 8px;
+      }
+
+    }
+
+
+    /* =========================================================
+       19. ACCESSIBILITY
+    ========================================================== */
+
+    :focus-visible {
+      outline:
+        2px solid
+        var(--accent);
+
+      outline-offset:
+        3px;
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior:
+          auto;
+      }
+
+
+      *,
+      *::before,
+      *::after {
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        transition-duration:
+          0.01ms !important;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =========================================================
+       AMBIENT BACKGROUND
+  ========================================================== -->
+
+  <div
+    class="ambient-light"
+    aria-hidden="true"
+  ></div>
+
+
+  <!-- =========================================================
+       NAVBAR
+  ========================================================== -->
+
+  <header
+    class="navbar"
+    id="navbar"
+  >
+
+    <div class="container nav-inner">
+
+      <a
+        href="#home"
+        class="logo"
+        aria-label="Dhyey Padia home"
+      >
+
+        <span class="logo-mark">
+          DP
+        </span>
+
+        <span>
+          Dhyey Padia
+        </span>
+
+      </a>
+
+
+      <nav
+        class="nav-links"
+        id="navLinks"
+        aria-label="Main navigation"
+      >
+
+        <a
+          href="#work"
+          class="nav-link"
+        >
+          Work
+        </a>
+
+
+        <a
+          href="#skills"
+          class="nav-link"
+        >
+          Skills
+        </a>
+
+
+        <a
+          href="#experience"
+          class="nav-link"
+        >
+          Experience
+        </a>
+
+
+        <a
+          href="#contact"
+          class="nav-cta"
+        >
+
+          <span>
+            Let's talk
+          </span>
+
+          <span class="icon">
+            ↗
+          </span>
+
+        </a>
+
+      </nav>
+
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span class="icon">
+          ☰
+        </span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================================
+       MAIN
+  ========================================================== -->
+
+  <main>
+
+
+    <!-- =======================================================
+         HERO
+    ======================================================== -->
+
+    <section
+      class="hero"
+      id="home"
+    >
+
+      <div class="container">
+
+        <div class="hero-content">
+
+
+          <!-- STATUS -->
+
+          <div class="hero-status">
+
+            <span
+              class="status-dot"
+              aria-hidden="true"
+            ></span>
+
+            <span>
+              Software Engineer · 3+ years experience
+            </span>
+
+          </div>
+
+
+          <!-- HEADING -->
+
+          <h1 class="hero-title">
+
+            I build software
+            <br>
+
+            that <span class="accent">works.</span>
+
+          </h1>
+
+
+          <!-- DESCRIPTION -->
+
+          <p class="hero-description">
+
+            Software Engineer experienced in building
+            web applications, dashboards, digital systems,
+            document repositories and workflow-driven platforms.
+
+          </p>
+
+
+          <!-- ACTIONS -->
+
+          <div class="hero-actions">
+
+            <a
+              href="#work"
+              class="button button-primary"
+            >
+
+              <span>
+                View my work
+              </span>
+
+              <span class="icon">
+                ↓
+              </span>
+
+            </a>
+
+
+            <a
+              href="#contact"
+              class="button"
+            >
+
+              <span>
+                Get in touch
+              </span>
+
+              <span class="icon">
+                ↗
+              </span>
+
+            </a>
+
+          </div>
+
+
+          <!-- META -->
+
+          <div class="hero-meta">
+
+            <span>
+              React
+            </span>
+
+            <span
+              class="hero-meta-separator"
+              aria-hidden="true"
+            ></span>
+
+            <span>
+              Java
+            </span>
+
+            <span
+              class="hero-meta-separator"
+              aria-hidden="true"
+            ></span>
+
+            <span>
+              Spring Boot
+            </span>
+
+            <span
+              class="hero-meta-separator"
+              aria-hidden="true"
+            ></span>
+
+            <span>
+              Next.js
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="hero-grid"
+        aria-hidden="true"
+      ></div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 02 WILL CONTINUE HERE
+    ======================================================== -->
+
+    <!-- =======================================================
+         CHUNK 02
+         TRUST / PROOF / QUICK STATS
+    ======================================================== -->
+
+    <section
+      class="proof-section"
+      id="about"
+    >
+
+      <div class="container">
+
+
+        <!-- ===================================================
+             SECTION INTRO
+        ==================================================== -->
+
+        <div class="section-heading">
+
+          <div class="section-eyebrow">
+            <span class="eyebrow-line"></span>
+
+            <span>
+              A little about my work
+            </span>
+          </div>
+
+
+          <h2 class="section-title">
+
+            From idea to
+            <span class="section-title-accent">
+              working software.
+            </span>
+
+          </h2>
+
+
+          <p class="section-description">
+
+            I work across frontend and backend development,
+            turning requirements into practical digital
+            products and systems that people can actually use.
+
+          </p>
+
+        </div>
+
+
+        <!-- ===================================================
+             PROOF GRID
+        ==================================================== -->
+
+        <div class="proof-grid">
+
+
+          <!-- EXPERIENCE CARD -->
+
+          <article class="proof-card proof-card-large">
+
+            <div class="proof-card-top">
+
+              <div class="proof-icon">
+                <span>01</span>
+              </div>
+
+              <span class="proof-label">
+                Experience
+              </span>
+
+            </div>
+
+
+            <div class="proof-card-content">
+
+              <strong class="proof-number">
+                3+
+              </strong>
+
+              <span class="proof-unit">
+                years
+              </span>
+
+              <p>
+                Working on software projects,
+                web applications and digital systems.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- PROJECTS CARD -->
+
+          <article class="proof-card">
+
+            <div class="proof-card-top">
+
+              <div class="proof-icon">
+                <span>02</span>
+              </div>
+
+              <span class="proof-label">
+                Projects
+              </span>
+
+            </div>
+
+
+            <div class="proof-card-content">
+
+              <strong class="proof-number">
+                6
+              </strong>
+
+              <span class="proof-unit">
+                featured
+              </span>
+
+              <p>
+                Selected projects and systems
+                from professional experience.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- TECHNOLOGIES CARD -->
+
+          <article class="proof-card">
+
+            <div class="proof-card-top">
+
+              <div class="proof-icon">
+                <span>03</span>
+              </div>
+
+              <span class="proof-label">
+                Stack
+              </span>
+
+            </div>
+
+
+            <div class="proof-card-content">
+
+              <strong class="proof-number">
+                Full
+              </strong>
+
+              <span class="proof-unit">
+                stack
+              </span>
+
+              <p>
+                Frontend, backend, APIs and
+                database-driven applications.
+              </p>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+
+        <!-- ===================================================
+             TECHNOLOGY MARQUEE
+        ==================================================== -->
+
+        <div class="technology-strip">
+
+          <div class="technology-label">
+            Technologies I work with
+          </div>
+
+
+          <div class="technology-list">
+
+            <span class="technology-item">
+              JavaScript
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              React
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              Next.js
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              Java
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              Spring Boot
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              HTML
+            </span>
+
+            <span class="technology-dot"></span>
+
+
+            <span class="technology-item">
+              CSS
+            </span>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 02 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         PROOF SECTION
+      ======================================================== */
+
+      .proof-section {
+        position: relative;
+
+        padding:
+          120px 0
+          130px;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .proof-section::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 50%;
+
+        width: 1px;
+        height: 160px;
+
+        transform:
+          translateX(-50%);
+
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.08),
+            transparent
+          );
+
+        opacity: 0.6;
+      }
+
+
+      /* =======================================================
+         SECTION HEADING
+      ======================================================== */
+
+      .section-heading {
+        max-width: 760px;
+
+        margin-bottom:
+          52px;
+      }
+
+
+      .section-eyebrow {
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom:
+          18px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          11px;
+
+        font-weight:
+          500;
+
+        letter-spacing:
+          0.04em;
+
+        text-transform:
+          uppercase;
+      }
+
+
+      .eyebrow-line {
+        width: 22px;
+        height: 1px;
+
+        background:
+          var(--accent);
+      }
+
+
+      .section-title {
+        max-width: 720px;
+
+        font-size:
+          clamp(38px, 5vw, 58px);
+
+        line-height:
+          1.04;
+
+        letter-spacing:
+          -0.055em;
+
+        font-weight:
+          620;
+      }
+
+
+      .section-title-accent {
+        color:
+          var(--accent-bright);
+      }
+
+
+      .section-description {
+        max-width:
+          620px;
+
+        margin-top:
+          20px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          15px;
+
+        line-height:
+          1.75;
+      }
+
+
+      /* =======================================================
+         PROOF GRID
+      ======================================================== */
+
+      .proof-grid {
+        display:
+          grid;
+
+        grid-template-columns:
+          1.25fr 1fr 1fr;
+
+        gap:
+          12px;
+      }
+
+
+      .proof-card {
+        position:
+          relative;
+
+        min-height:
+          270px;
+
+        padding:
+          24px;
+
+        overflow:
+          hidden;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-large);
+
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(255,255,255,0.018)
+          );
+
+        box-shadow:
+          inset 0 1px 0
+          rgba(255,255,255,0.045);
+
+        transition:
+          transform 300ms var(--ease-out),
+          border-color 250ms ease,
+          background 250ms ease;
+      }
+
+
+      .proof-card::before {
+        content: "";
+
+        position:
+          absolute;
+
+        width:
+          180px;
+
+        height:
+          180px;
+
+        top:
+          -100px;
+
+        right:
+          -90px;
+
+        border-radius:
+          50%;
+
+        background:
+          radial-gradient(
+            circle,
+            rgba(94,106,210,0.16),
+            transparent 70%
+          );
+
+        filter:
+          blur(20px);
+
+        opacity:
+          0;
+
+        transition:
+          opacity 350ms ease;
+      }
+
+
+      .proof-card:hover {
+        transform:
+          translateY(-4px);
+
+        border-color:
+          var(--border-hover);
+
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.022)
+          );
+      }
+
+
+      .proof-card:hover::before {
+        opacity:
+          1;
+      }
+
+
+      .proof-card-large {
+        min-height:
+          270px;
+      }
+
+
+      /* =======================================================
+         CARD TOP
+      ======================================================== */
+
+      .proof-card-top {
+        position:
+          relative;
+
+        z-index:
+          2;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+      }
+
+
+      .proof-icon {
+        width:
+          34px;
+
+        height:
+          34px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          9px;
+
+        background:
+          rgba(255,255,255,0.035);
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+
+        letter-spacing:
+          0.02em;
+      }
+
+
+      .proof-label {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          11px;
+
+        font-weight:
+          500;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.05em;
+      }
+
+
+      /* =======================================================
+         CARD CONTENT
+      ======================================================== */
+
+      .proof-card-content {
+        position:
+          relative;
+
+        z-index:
+          2;
+
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        align-items:
+          flex-start;
+
+        margin-top:
+          62px;
+      }
+
+
+      .proof-number {
+        color:
+          var(--foreground);
+
+        font-size:
+          clamp(46px, 5vw, 64px);
+
+        line-height:
+          0.95;
+
+        letter-spacing:
+          -0.065em;
+
+        font-weight:
+          650;
+      }
+
+
+      .proof-unit {
+        margin-top:
+          8px;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          12px;
+
+        font-weight:
+          500;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.04em;
+      }
+
+
+      .proof-card-content p {
+        max-width:
+          270px;
+
+        margin-top:
+          18px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          12px;
+
+        line-height:
+          1.65;
+      }
+
+
+      /* =======================================================
+         TECHNOLOGY STRIP
+      ======================================================== */
+
+      .technology-strip {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          30px;
+
+        margin-top:
+          46px;
+
+        padding:
+          18px 0;
+
+        border-top:
+          1px solid
+          var(--border-default);
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .technology-label {
+        flex-shrink:
+          0;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          11px;
+
+        font-weight:
+          500;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.045em;
+      }
+
+
+      .technology-list {
+        min-width:
+          0;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          13px;
+
+        overflow:
+          hidden;
+      }
+
+
+      .technology-item {
+        flex-shrink:
+          0;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          12px;
+
+        transition:
+          color 200ms ease;
+      }
+
+
+      .technology-item:hover {
+        color:
+          var(--foreground);
+      }
+
+
+      .technology-dot {
+        flex-shrink:
+          0;
+
+        width:
+          3px;
+
+        height:
+          3px;
+
+        border-radius:
+          50%;
+
+        background:
+          rgba(255,255,255,0.25);
+      }
+
+
+      /* =======================================================
+         PROOF RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 900px) {
+
+        .proof-grid {
+          grid-template-columns:
+            1fr 1fr;
+        }
+
+
+        .proof-card-large {
+          grid-column:
+            1 / -1;
+        }
+
+
+        .technology-strip {
+          align-items:
+            flex-start;
+
+          flex-direction:
+            column;
+
+          gap:
+            15px;
+        }
+
+
+        .technology-list {
+          width:
+            100%;
+
+          flex-wrap:
+            wrap;
+
+          overflow:
+            visible;
+        }
+
+      }
+
+
+      @media (max-width: 600px) {
+
+        .proof-section {
+          padding:
+            90px 0
+            100px;
+        }
+
+
+        .section-heading {
+          margin-bottom:
+            36px;
+        }
+
+
+        .section-title {
+          font-size:
+            38px;
+        }
+
+
+        .section-description {
+          font-size:
+            14px;
+        }
+
+
+        .proof-grid {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .proof-card-large {
+          grid-column:
+            auto;
+        }
+
+
+        .proof-card,
+        .proof-card-large {
+          min-height:
+            240px;
+        }
+
+
+        .proof-card-content {
+          margin-top:
+            50px;
+        }
+
+
+        .technology-list {
+          gap:
+            10px;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 02 END
+    ======================================================== -->
+	
+	    <!-- =======================================================
+         CHUNK 10
+         EXPERIENCE + EDUCATION
+    ======================================================== -->
+
+    <section
+      class="experience-section"
+      id="experience"
+    >
+
+      <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="experience-header">
+
+          <div>
+
+            <div class="section-eyebrow">
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                Experience
+              </span>
+
+            </div>
+
+
+            <h2 class="section-title">
+
+              Experience that
+              <span class="section-title-accent">
+                ships.
+              </span>
+
+            </h2>
+
+          </div>
+
+
+          <p class="experience-header-description">
+
+            Professional experience building government
+            platforms, enterprise applications and
+            data-driven digital systems.
+
+          </p>
+
+        </div>
+
+
+        <!-- ===================================================
+             EXPERIENCE TIMELINE
+        ==================================================== -->
+
+        <div class="experience-timeline">
+
+
+          <!-- TIMELINE ITEM -->
+
+          <article class="experience-item">
+
+            <div class="experience-marker">
+
+              <span>
+                01
+              </span>
+
+            </div>
+
+
+            <div class="experience-main">
+
+              <div class="experience-meta">
+
+                <span>
+                  05/2023 — Current
+                </span>
+
+                <span class="experience-dot"></span>
+
+                <span>
+                  Gandhinagar, Gujarat
+                </span>
+
+              </div>
+
+
+              <h3 class="experience-role">
+                Software Engineer
+              </h3>
+
+
+              <p class="experience-company">
+                Bhaskaracharya Institute for Space
+                Applications and Geoinformatics (BISAG)
+              </p>
+
+
+              <p class="experience-summary">
+
+                Working on large-scale digital platforms
+                and e-Governance applications across
+                multiple government projects.
+
+              </p>
+
+
+              <div class="experience-projects">
+
+
+                <div class="experience-project">
+
+                  <span>
+                    01
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      PM Internship Scheme Portal
+                    </strong>
+
+                    <p>
+                      Student onboarding, authentication
+                      workflows, internship management and
+                      dashboard modules.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="experience-project">
+
+                  <span>
+                    02
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      EPFO Accident Portal
+                    </strong>
+
+                    <p>
+                      Digital reporting, tracking and
+                      management of employee accident-related
+                      data.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="experience-project">
+
+                  <span>
+                    03
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      Coal Mining Management System
+                    </strong>
+
+                    <p>
+                      Digital monitoring, workflow automation
+                      and data management for coal mining
+                      operations.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="experience-project">
+
+                  <span>
+                    04
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      GSI — OCBIS Portal
+                    </strong>
+
+                    <p>
+                      Developed the CGPB module for meetings,
+                      committee members, schedules, agendas,
+                      minutes and supporting documents.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="experience-project">
+
+                  <span>
+                    05
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      Geochemical Atlas Repository
+                    </strong>
+
+                    <p>
+                      Developed a repository for geospatial
+                      datasets, MPK files, maps and scientific
+                      documents.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="experience-project">
+
+                  <span>
+                    06
+                  </span>
+
+                  <div>
+
+                    <strong>
+                      NDMC Birth & Death Registration
+                    </strong>
+
+                    <p>
+                      Developing citizen and hospital modules,
+                      document uploads, certificate requests
+                      and approval workflows.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+
+        <!-- ===================================================
+             EDUCATION
+        ==================================================== -->
+
+        <div
+          class="education-block"
+          id="education"
+        >
+
+          <div class="education-heading">
+
+            <div>
+
+              <div class="section-eyebrow">
+
+                <span class="eyebrow-line"></span>
+
+                <span>
+                  Education
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="education-card">
+
+            <div class="education-year">
+              B.Tech
+            </div>
+
+
+            <div class="education-content">
+
+              <h3>
+                Computer Science and Engineering
+              </h3>
+
+              <p>
+                Aditya Silver Oak Institute of Technology
+              </p>
+
+              <span>
+                Ahmedabad, Gujarat
+              </span>
+
+            </div>
+
+
+            <div class="education-score">
+
+              <strong>
+                7.82
+              </strong>
+
+              <span>
+                CGPA / 10
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="education-secondary">
+
+
+            <div class="education-school">
+
+              <span>
+                12th — GSEB
+              </span>
+
+              <strong>
+                Swastik Higher Secondary School
+              </strong>
+
+              <small>
+                45 / 100
+              </small>
+
+            </div>
+
+
+            <div class="education-school">
+
+              <span>
+                10th — GSEB
+              </span>
+
+              <strong>
+                Swastik Higher Secondary School
+              </strong>
+
+              <small>
+                74 / 100
+              </small>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 10 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         EXPERIENCE SECTION
+      ======================================================== */
+
+      .experience-section {
+        position:
+          relative;
+
+        padding:
+          120px 0;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .experience-header {
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr 360px;
+
+        align-items:
+          end;
+
+        gap:
+          60px;
+
+        margin-bottom:
+          55px;
+      }
+
+
+      .experience-header-description {
+        max-width:
+          360px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.7;
+      }
+
+
+      /* =======================================================
+         TIMELINE
+      ======================================================== */
+
+      .experience-timeline {
+        position:
+          relative;
+
+        padding-left:
+          70px;
+      }
+
+
+      .experience-timeline::before {
+        content:
+          "";
+
+        position:
+          absolute;
+
+        top:
+          0;
+
+        bottom:
+          0;
+
+        left:
+          22px;
+
+        width:
+          1px;
+
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(94,106,210,0.45),
+            var(--border-default),
+            transparent
+          );
+      }
+
+
+      .experience-item {
+        position:
+          relative;
+      }
+
+
+      .experience-marker {
+        position:
+          absolute;
+
+        left:
+          -70px;
+
+        top:
+          0;
+
+        width:
+          45px;
+
+        height:
+          45px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.25);
+
+        border-radius:
+          12px;
+
+        background:
+          #0a0a0d;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          9px;
+
+        font-weight:
+          600;
+
+        z-index:
+          2;
+      }
+
+
+      .experience-meta {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        flex-wrap:
+          wrap;
+
+        gap:
+          9px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+      }
+
+
+      .experience-dot {
+        width:
+          3px;
+
+        height:
+          3px;
+
+        border-radius:
+          50%;
+
+        background:
+          rgba(255,255,255,0.25);
+      }
+
+
+      .experience-role {
+        margin-top:
+          13px;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          30px;
+
+        line-height:
+          1.1;
+
+        letter-spacing:
+          -0.04em;
+
+        font-weight:
+          600;
+      }
+
+
+      .experience-company {
+        margin-top:
+          7px;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          12px;
+
+        font-weight:
+          500;
+      }
+
+
+      .experience-summary {
+        max-width:
+          650px;
+
+        margin-top:
+          20px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.7;
+      }
+
+
+      /* =======================================================
+         EXPERIENCE PROJECTS
+      ======================================================== */
+
+      .experience-projects {
+        display:
+          grid;
+
+        grid-template-columns:
+          repeat(2, 1fr);
+
+        gap:
+          1px;
+
+        margin-top:
+          38px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        background:
+          var(--border-default);
+      }
+
+
+      .experience-project {
+        display:
+          flex;
+
+        align-items:
+          flex-start;
+
+        gap:
+          15px;
+
+        min-height:
+          145px;
+
+        padding:
+          20px;
+
+        background:
+          #0a0a0d;
+
+        transition:
+          background 250ms ease;
+      }
+
+
+      .experience-project:hover {
+        background:
+          rgba(94,106,210,0.035);
+      }
+
+
+      .experience-project > span {
+        flex-shrink:
+          0;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          9px;
+
+        font-weight:
+          600;
+      }
+
+
+      .experience-project strong {
+        display:
+          block;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          12px;
+
+        line-height:
+          1.4;
+
+        font-weight:
+          550;
+      }
+
+
+      .experience-project p {
+        max-width:
+          330px;
+
+        margin-top:
+          7px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+
+        line-height:
+          1.6;
+      }
+
+
+      /* =======================================================
+         EDUCATION
+      ======================================================== */
+
+      .education-block {
+        margin-top:
+          110px;
+      }
+
+
+      .education-heading {
+        margin-bottom:
+          25px;
+      }
+
+
+      .education-card {
+        display:
+          grid;
+
+        grid-template-columns:
+          90px 1fr 120px;
+
+        align-items:
+          center;
+
+        gap:
+          25px;
+
+        padding:
+          25px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-large);
+
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255,255,255,0.035),
+            rgba(255,255,255,0.012)
+          );
+      }
+
+
+      .education-year {
+        color:
+          var(--accent-light);
+
+        font-size:
+          11px;
+
+        font-weight:
+          600;
+      }
+
+
+      .education-content h3 {
+        color:
+          var(--foreground);
+
+        font-size:
+          17px;
+
+        font-weight:
+          550;
+
+        letter-spacing:
+          -0.02em;
+      }
+
+
+      .education-content p {
+        margin-top:
+          6px;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          11px;
+      }
+
+
+      .education-content span {
+        display:
+          block;
+
+        margin-top:
+          3px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+      }
+
+
+      .education-score {
+        text-align:
+          right;
+      }
+
+
+      .education-score strong {
+        display:
+          block;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          25px;
+
+        line-height:
+          1;
+
+        letter-spacing:
+          -0.04em;
+      }
+
+
+      .education-score span {
+        display:
+          block;
+
+        margin-top:
+          5px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          8px;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.06em;
+      }
+
+
+      /* =======================================================
+         SECONDARY EDUCATION
+      ======================================================== */
+
+      .education-secondary {
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr 1fr;
+
+        gap:
+          1px;
+
+        margin-top:
+          1px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        background:
+          var(--border-default);
+      }
+
+
+      .education-school {
+        display:
+          grid;
+
+        grid-template-columns:
+          100px 1fr auto;
+
+        align-items:
+          center;
+
+        gap:
+          15px;
+
+        padding:
+          18px 20px;
+
+        background:
+          #0a0a0d;
+      }
+
+
+      .education-school span {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+      }
+
+
+      .education-school strong {
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+
+        font-weight:
+          500;
+      }
+
+
+      .education-school small {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+      }
+
+
+      /* =======================================================
+         RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 900px) {
+
+        .experience-header {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            18px;
+        }
+
+
+        .experience-projects {
+          grid-template-columns:
+            1fr;
+        }
+
+      }
+
+
+      @media (max-width: 650px) {
+
+        .experience-section {
+          padding:
+            90px 0;
+        }
+
+
+        .experience-timeline {
+          padding-left:
+            52px;
+        }
+
+
+        .experience-timeline::before {
+          left:
+            15px;
+        }
+
+
+        .experience-marker {
+          left:
+            -52px;
+
+          width:
+            32px;
+
+          height:
+            32px;
+
+          border-radius:
+            9px;
+
+          font-size:
+            8px;
+        }
+
+
+        .experience-role {
+          font-size:
+            25px;
+        }
+
+
+        .education-card {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            12px;
+        }
+
+
+        .education-score {
+          text-align:
+            left;
+        }
+
+
+        .education-secondary {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .education-school {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            5px;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 10 END
+    ======================================================== -->
+	
+	
+	    <!-- =======================================================
+         CHUNK 07
+         ABOUT + SKILLS
+    ======================================================== -->
+
+    <section
+      class="about-section"
+      id="about-me"
+    >
+
+      <div class="container">
+
+        <!-- ===================================================
+             ABOUT HEADER
+        ==================================================== -->
+
+        <div class="about-layout">
+
+
+          <!-- LEFT -->
+
+          <div class="about-intro">
+
+            <div class="section-eyebrow">
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                About me
+              </span>
+
+            </div>
+
+
+            <h2 class="section-title">
+
+              Building software
+              <span class="section-title-accent">
+                that works.
+              </span>
+
+            </h2>
+
+          </div>
+
+
+          <!-- RIGHT -->
+
+          <div class="about-copy">
+
+            <p class="about-lead">
+
+              I'm a software developer focused on building
+              practical web applications and digital systems.
+
+            </p>
+
+
+            <p>
+
+              My experience covers frontend development,
+              backend development, APIs and database-driven
+              applications. I enjoy turning requirements into
+              clean, functional and maintainable software.
+
+            </p>
+
+
+            <p>
+
+              I work across the full development process —
+              from understanding a requirement to building,
+              testing and delivering the final product.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             SKILLS
+        ==================================================== -->
+
+        <div class="skills-wrapper">
+
+
+          <div class="skills-heading">
+
+            <span>
+              Core technologies
+            </span>
+
+            <span class="skills-line"></span>
+
+          </div>
+
+
+          <div class="skills-grid">
+
+
+            <!-- FRONTEND -->
+
+            <div class="skill-group">
+
+              <div class="skill-group-number">
+                01
+              </div>
+
+              <div>
+
+                <h3>
+                  Frontend
+                </h3>
+
+                <p>
+                  Building responsive interfaces and
+                  application experiences.
+                </p>
+
+              </div>
+
+              <div class="skill-list">
+
+                <span>HTML</span>
+
+                <span>CSS</span>
+
+                <span>JavaScript</span>
+
+                <span>React</span>
+
+                <span>Next.js</span>
+
+              </div>
+
+            </div>
+
+
+            <!-- BACKEND -->
+
+            <div class="skill-group">
+
+              <div class="skill-group-number">
+                02
+              </div>
+
+              <div>
+
+                <h3>
+                  Backend
+                </h3>
+
+                <p>
+                  Developing application logic,
+                  APIs and server-side systems.
+                </p>
+
+              </div>
+
+              <div class="skill-list">
+
+                <span>Java</span>
+
+                <span>Spring Boot</span>
+
+                <span>REST API</span>
+
+              </div>
+
+            </div>
+
+
+            <!-- DATABASE -->
+
+            <div class="skill-group">
+
+              <div class="skill-group-number">
+                03
+              </div>
+
+              <div>
+
+                <h3>
+                  Database
+                </h3>
+
+                <p>
+                  Working with structured data and
+                  application databases.
+                </p>
+
+              </div>
+
+              <div class="skill-list">
+
+                <span>MySQL</span>
+
+                <span>SQL</span>
+
+                <span>Database Design</span>
+
+              </div>
+
+            </div>
+
+
+            <!-- DEVELOPMENT -->
+
+            <div class="skill-group">
+
+              <div class="skill-group-number">
+                04
+              </div>
+
+              <div>
+
+                <h3>
+                  Development
+                </h3>
+
+                <p>
+                  Connecting frontend, backend and
+                  data into complete applications.
+                </p>
+
+              </div>
+
+              <div class="skill-list">
+
+                <span>Git</span>
+
+                <span>GitHub</span>
+
+                <span>API Integration</span>
+
+                <span>CRUD</span>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             DEVELOPMENT APPROACH
+        ==================================================== -->
+
+        <div class="approach-section">
+
+
+          <div class="approach-intro">
+
+            <span class="section-eyebrow">
+
+              <span class="eyebrow-line"></span>
+
+              How I work
+
+            </span>
+
+
+            <h3>
+              Simple process.
+              <span>
+                Solid execution.
+              </span>
+            </h3>
+
+          </div>
+
+
+          <div class="approach-steps">
+
+
+            <div class="approach-step">
+
+              <span>
+                01
+              </span>
+
+              <strong>
+                Understand
+              </strong>
+
+              <p>
+                Understand the requirement,
+                users and expected outcome.
+              </p>
+
+            </div>
+
+
+            <div class="approach-step">
+
+              <span>
+                02
+              </span>
+
+              <strong>
+                Build
+              </strong>
+
+              <p>
+                Develop the interface, logic,
+                APIs and database structure.
+              </p>
+
+            </div>
+
+
+            <div class="approach-step">
+
+              <span>
+                03
+              </span>
+
+              <strong>
+                Test
+              </strong>
+
+              <p>
+                Test the functionality and
+                make sure the system works correctly.
+              </p>
+
+            </div>
+
+
+            <div class="approach-step">
+
+              <span>
+                04
+              </span>
+
+              <strong>
+                Deliver
+              </strong>
+
+              <p>
+                Deliver a working and maintainable
+                solution to the client.
+              </p>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 07 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         ABOUT SECTION
+      ======================================================== */
+
+      .about-section {
+        position:
+          relative;
+
+        padding:
+          120px 0;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .about-layout {
+        display:
+          grid;
+
+        grid-template-columns:
+          0.9fr 1.1fr;
+
+        gap:
+          90px;
+
+        align-items:
+          start;
+      }
+
+
+      .about-copy {
+        max-width:
+          620px;
+      }
+
+
+      .about-copy p {
+        margin-top:
+          18px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          14px;
+
+        line-height:
+          1.8;
+      }
+
+
+      .about-copy .about-lead {
+        margin-top:
+          0;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          20px;
+
+        line-height:
+          1.55;
+
+        letter-spacing:
+          -0.02em;
+      }
+
+
+      /* =======================================================
+         SKILLS
+      ======================================================== */
+
+      .skills-wrapper {
+        margin-top:
+          100px;
+      }
+
+
+      .skills-heading {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          15px;
+
+        margin-bottom:
+          20px;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.08em;
+      }
+
+
+      .skills-line {
+        width:
+          100%;
+
+        height:
+          1px;
+
+        background:
+          var(--border-default);
+      }
+
+
+      .skills-grid {
+        display:
+          grid;
+
+        grid-template-columns:
+          repeat(2, 1fr);
+
+        border-top:
+          1px solid
+          var(--border-default);
+
+        border-left:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .skill-group {
+        position:
+          relative;
+
+        min-height:
+          250px;
+
+        padding:
+          26px;
+
+        border-right:
+          1px solid
+          var(--border-default);
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+
+        background:
+          rgba(255,255,255,0.012);
+
+        transition:
+          background 250ms ease;
+      }
+
+
+      .skill-group:hover {
+        background:
+          rgba(255,255,255,0.025);
+      }
+
+
+      .skill-group-number {
+        margin-bottom:
+          38px;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+      }
+
+
+      .skill-group h3 {
+        color:
+          var(--foreground);
+
+        font-size:
+          20px;
+
+        font-weight:
+          600;
+
+        letter-spacing:
+          -0.03em;
+      }
+
+
+      .skill-group p {
+        max-width:
+          300px;
+
+        margin-top:
+          8px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          11px;
+
+        line-height:
+          1.6;
+      }
+
+
+      .skill-list {
+        display:
+          flex;
+
+        flex-wrap:
+          wrap;
+
+        gap:
+          6px;
+
+        margin-top:
+          22px;
+      }
+
+
+      .skill-list span {
+        padding:
+          6px 8px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.065);
+
+        border-radius:
+          6px;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          9px;
+
+        background:
+          rgba(255,255,255,0.018);
+      }
+
+
+      /* =======================================================
+         APPROACH
+      ======================================================== */
+
+      .approach-section {
+        display:
+          grid;
+
+        grid-template-columns:
+          0.75fr 1.25fr;
+
+        gap:
+          70px;
+
+        margin-top:
+          100px;
+
+        padding:
+          35px 0 0;
+
+        border-top:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .approach-intro h3 {
+        margin-top:
+          18px;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          28px;
+
+        line-height:
+          1.15;
+
+        letter-spacing:
+          -0.04em;
+
+        font-weight:
+          600;
+      }
+
+
+      .approach-intro h3 span {
+        color:
+          var(--accent-light);
+      }
+
+
+      .approach-steps {
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr 1fr;
+
+        gap:
+          1px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        background:
+          var(--border-default);
+      }
+
+
+      .approach-step {
+        min-height:
+          145px;
+
+        padding:
+          20px;
+
+        background:
+          #0a0a0d;
+      }
+
+
+      .approach-step > span {
+        display:
+          block;
+
+        margin-bottom:
+          20px;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          9px;
+
+        font-weight:
+          600;
+      }
+
+
+      .approach-step strong {
+        display:
+          block;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          13px;
+
+        font-weight:
+          550;
+      }
+
+
+      .approach-step p {
+        max-width:
+          230px;
+
+        margin-top:
+          7px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+
+        line-height:
+          1.6;
+      }
+
+
+      /* =======================================================
+         RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 900px) {
+
+        .about-layout {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            35px;
+        }
+
+
+        .approach-section {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            35px;
+        }
+
+      }
+
+
+      @media (max-width: 650px) {
+
+        .about-section {
+          padding:
+            90px 0;
+        }
+
+
+        .skills-wrapper,
+        .approach-section {
+          margin-top:
+            70px;
+        }
+
+
+        .skills-grid {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .skill-group {
+          min-height:
+            220px;
+        }
+
+
+        .approach-steps {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .about-copy .about-lead {
+          font-size:
+            18px;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 07 END
+    ======================================================== -->
+	
+	    <!-- =======================================================
+         CHUNK 08
+         CRUD DEMO
+    ======================================================== -->
+
+    <section
+      class="crud-section"
+      id="crud-demo"
+    >
+
+      <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="crud-header">
+
+          <div>
+
+            <div class="section-eyebrow">
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                Interactive demo
+              </span>
+
+            </div>
+
+
+            <h2 class="section-title">
+
+              I build
+              <span class="section-title-accent">
+                functional systems.
+              </span>
+
+            </h2>
+
+          </div>
+
+
+          <p class="crud-header-description">
+
+            A small interactive CRUD example to demonstrate
+            how application data can be created, displayed,
+            updated and removed.
+
+          </p>
+
+        </div>
+
+
+        <!-- CRUD APPLICATION -->
+
+        <div class="crud-app">
+
+
+          <!-- APP TOP BAR -->
+
+          <div class="crud-app-top">
+
+            <div class="crud-app-brand">
+
+              <span class="crud-status-dot"></span>
+
+              <span>
+                User Management
+              </span>
+
+            </div>
+
+
+            <span class="crud-demo-label">
+              DEMO
+            </span>
+
+          </div>
+
+
+          <!-- APP CONTENT -->
+
+          <div class="crud-app-content">
+
+
+            <!-- FORM -->
+
+            <div class="crud-form-panel">
+
+              <div class="crud-panel-heading">
+
+                <span>
+                  Add user
+                </span>
+
+                <span class="crud-form-mode">
+                  CREATE
+                </span>
+
+              </div>
+
+
+              <form
+                id="crudForm"
+                class="crud-form"
+              >
+
+                <div class="crud-field">
+
+                  <label
+                    for="crudName"
+                  >
+                    Name
+                  </label>
+
+                  <input
+                    type="text"
+                    id="crudName"
+                    name="name"
+                    placeholder="Enter name"
+                    autocomplete="off"
+                    required
+                  >
+
+                </div>
+
+
+                <div class="crud-field">
+
+                  <label
+                    for="crudEmail"
+                  >
+                    Email
+                  </label>
+
+                  <input
+                    type="email"
+                    id="crudEmail"
+                    name="email"
+                    placeholder="Enter email"
+                    autocomplete="off"
+                    required
+                  >
+
+                </div>
+
+
+                <div class="crud-field">
+
+                  <label
+                    for="crudRole"
+                  >
+                    Role
+                  </label>
+
+                  <select
+                    id="crudRole"
+                    name="role"
+                  >
+
+                    <option value="Developer">
+                      Developer
+                    </option>
+
+                    <option value="Designer">
+                      Designer
+                    </option>
+
+                    <option value="Manager">
+                      Manager
+                    </option>
+
+                    <option value="Admin">
+                      Admin
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <button
+                  type="submit"
+                  class="crud-submit"
+                  id="crudSubmit"
+                >
+
+                  <span>
+                    Add user
+                  </span>
+
+                  <span>
+                    +
+                  </span>
+
+                </button>
+
+
+                <button
+                  type="button"
+                  class="crud-cancel"
+                  id="crudCancel"
+                >
+                  Cancel edit
+                </button>
+
+              </form>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="crud-table-panel">
+
+              <div class="crud-table-heading">
+
+                <div>
+
+                  <span class="crud-table-title">
+                    Users
+                  </span>
+
+                  <span
+                    class="crud-count"
+                    id="crudCount"
+                  >
+                    3 records
+                  </span>
+
+                </div>
+
+
+                <span class="crud-operation">
+                  READ
+                </span>
+
+              </div>
+
+
+              <div class="crud-table-wrap">
+
+                <table
+                  class="crud-table"
+                >
+
+                  <thead>
+
+                    <tr>
+
+                      <th>
+                        Name
+                      </th>
+
+                      <th>
+                        Email
+                      </th>
+
+                      <th>
+                        Role
+                      </th>
+
+                      <th>
+                        Action
+                      </th>
+
+                    </tr>
+
+                  </thead>
+
+
+                  <tbody
+                    id="crudTableBody"
+                  >
+
+                  </tbody>
+
+                </table>
+
+
+                <div
+                  class="crud-empty"
+                  id="crudEmpty"
+                >
+
+                  No users found.
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- OPERATION INDICATOR -->
+
+          <div class="crud-operations">
+
+            <div class="crud-operation-item active">
+
+              <span>
+                01
+              </span>
+
+              <strong>
+                Create
+              </strong>
+
+              <small>
+                Add data
+              </small>
+
+            </div>
+
+
+            <div class="crud-operation-item">
+
+              <span>
+                02
+              </span>
+
+              <strong>
+                Read
+              </strong>
+
+              <small>
+                View data
+              </small>
+
+            </div>
+
+
+            <div class="crud-operation-item">
+
+              <span>
+                03
+              </span>
+
+              <strong>
+                Update
+              </strong>
+
+              <small>
+                Edit data
+              </small>
+
+            </div>
+
+
+            <div class="crud-operation-item">
+
+              <span>
+                04
+              </span>
+
+              <strong>
+                Delete
+              </strong>
+
+              <small>
+                Remove data
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- NOTE -->
+
+        <div class="crud-note">
+
+          <span class="crud-note-icon">
+            i
+          </span>
+
+          <p>
+            This is a portfolio demonstration of CRUD
+            functionality. Real projects can be connected
+            to a backend API and database.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 08 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         CRUD SECTION
+      ======================================================== */
+
+      .crud-section {
+        position:
+          relative;
+
+        padding:
+          120px 0;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .crud-header {
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr 360px;
+
+        align-items:
+          end;
+
+        gap:
+          60px;
+
+        margin-bottom:
+          45px;
+      }
+
+
+      .crud-header-description {
+        max-width:
+          360px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.7;
+      }
+
+
+      /* =======================================================
+         CRUD APP
+      ======================================================== */
+
+      .crud-app {
+        overflow:
+          hidden;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-large);
+
+        background:
+          #09090c;
+
+        box-shadow:
+          0 25px 70px
+          rgba(0,0,0,0.20);
+      }
+
+
+      .crud-app-top {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        height:
+          58px;
+
+        padding:
+          0 20px;
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+
+        background:
+          rgba(255,255,255,0.018);
+      }
+
+
+      .crud-app-brand {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          9px;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          11px;
+
+        font-weight:
+          550;
+      }
+
+
+      .crud-status-dot {
+        width:
+          6px;
+
+        height:
+          6px;
+
+        border-radius:
+          50%;
+
+        background:
+          var(--accent-light);
+
+        box-shadow:
+          0 0 12px
+          rgba(94,106,210,0.7);
+      }
+
+
+      .crud-demo-label {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+
+        letter-spacing:
+          0.08em;
+      }
+
+
+      /* =======================================================
+         CRUD CONTENT
+      ======================================================== */
+
+      .crud-app-content {
+        display:
+          grid;
+
+        grid-template-columns:
+          260px 1fr;
+
+        min-height:
+          420px;
+      }
+
+
+      .crud-form-panel {
+        padding:
+          24px;
+
+        border-right:
+          1px solid
+          var(--border-default);
+
+        background:
+          rgba(255,255,255,0.012);
+      }
+
+
+      .crud-panel-heading,
+      .crud-table-heading {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        gap:
+          15px;
+
+        margin-bottom:
+          22px;
+      }
+
+
+      .crud-panel-heading > span:first-child,
+      .crud-table-title {
+        color:
+          var(--foreground);
+
+        font-size:
+          12px;
+
+        font-weight:
+          550;
+      }
+
+
+      .crud-form-mode,
+      .crud-operation {
+        color:
+          var(--accent-light);
+
+        font-size:
+          8px;
+
+        font-weight:
+          600;
+
+        letter-spacing:
+          0.08em;
+      }
+
+
+      /* =======================================================
+         FORM
+      ======================================================== */
+
+      .crud-form {
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        gap:
+          15px;
+      }
+
+
+      .crud-field {
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        gap:
+          7px;
+      }
+
+
+      .crud-field label {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+      }
+
+
+      .crud-field input,
+      .crud-field select {
+        width:
+          100%;
+
+        height:
+          38px;
+
+        padding:
+          0 10px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.08);
+
+        border-radius:
+          7px;
+
+        outline:
+          none;
+
+        background:
+          rgba(255,255,255,0.025);
+
+        color:
+          var(--foreground);
+
+        font-family:
+          inherit;
+
+        font-size:
+          10px;
+
+        transition:
+          border-color 200ms ease,
+          background 200ms ease;
+      }
+
+
+      .crud-field input::placeholder {
+        color:
+          rgba(255,255,255,0.24);
+      }
+
+
+      .crud-field input:focus,
+      .crud-field select:focus {
+        border-color:
+          rgba(94,106,210,0.55);
+
+        background:
+          rgba(94,106,210,0.035);
+      }
+
+
+      .crud-field select option {
+        background:
+          #111116;
+
+        color:
+          #ffffff;
+      }
+
+
+      .crud-submit {
+        width:
+          100%;
+
+        height:
+          39px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        gap:
+          10px;
+
+        margin-top:
+          5px;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.35);
+
+        border-radius:
+          8px;
+
+        background:
+          var(--accent);
+
+        color:
+          #ffffff;
+
+        font-family:
+          inherit;
+
+        font-size:
+          10px;
+
+        font-weight:
+          550;
+
+        cursor:
+          pointer;
+
+        transition:
+          transform 200ms ease,
+          background 200ms ease;
+      }
+
+
+      .crud-submit:hover {
+        transform:
+          translateY(-2px);
+
+        background:
+          var(--accent-light);
+      }
+
+
+      .crud-cancel {
+        display:
+          none;
+
+        width:
+          100%;
+
+        height:
+          32px;
+
+        border:
+          0;
+
+        background:
+          transparent;
+
+        color:
+          var(--foreground-muted);
+
+        font-family:
+          inherit;
+
+        font-size:
+          9px;
+
+        cursor:
+          pointer;
+      }
+
+
+      .crud-cancel.visible {
+        display:
+          block;
+      }
+
+
+      /* =======================================================
+         TABLE
+      ======================================================== */
+
+      .crud-table-panel {
+        min-width:
+          0;
+
+        padding:
+          24px;
+      }
+
+
+      .crud-table-heading {
+        margin-bottom:
+          18px;
+      }
+
+
+      .crud-count {
+        margin-left:
+          8px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+      }
+
+
+      .crud-table-wrap {
+        overflow-x:
+          auto;
+      }
+
+
+      .crud-table {
+        width:
+          100%;
+
+        border-collapse:
+          collapse;
+      }
+
+
+      .crud-table th {
+        padding:
+          10px 8px;
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          8px;
+
+        font-weight:
+          500;
+
+        text-align:
+          left;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.06em;
+      }
+
+
+      .crud-table td {
+        padding:
+          14px 8px;
+
+        border-bottom:
+          1px solid
+          rgba(255,255,255,0.045);
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+      }
+
+
+      .crud-table td:first-child {
+        color:
+          var(--foreground);
+
+        font-weight:
+          500;
+      }
+
+
+      .crud-role {
+        display:
+          inline-flex;
+
+        padding:
+          4px 7px;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.16);
+
+        border-radius:
+          5px;
+
+        background:
+          rgba(94,106,210,0.04);
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          8px;
+      }
+
+
+      .crud-row-actions {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          5px;
+      }
+
+
+      .crud-row-button {
+        padding:
+          5px 7px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.06);
+
+        border-radius:
+          5px;
+
+        background:
+          transparent;
+
+        color:
+          var(--foreground-muted);
+
+        font-family:
+          inherit;
+
+        font-size:
+          8px;
+
+        cursor:
+          pointer;
+
+        transition:
+          color 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease;
+      }
+
+
+      .crud-row-button:hover {
+        border-color:
+          rgba(255,255,255,0.14);
+
+        background:
+          rgba(255,255,255,0.04);
+
+        color:
+          var(--foreground);
+      }
+
+
+      .crud-row-button.delete:hover {
+        border-color:
+          rgba(220,80,80,0.25);
+
+        color:
+          #e58b8b;
+      }
+
+
+      .crud-empty {
+        display:
+          none;
+
+        padding:
+          60px 20px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+
+        text-align:
+          center;
+      }
+
+
+      .crud-empty.visible {
+        display:
+          block;
+      }
+
+
+      /* =======================================================
+         OPERATIONS
+      ======================================================== */
+
+      .crud-operations {
+        display:
+          grid;
+
+        grid-template-columns:
+          repeat(4, 1fr);
+
+        border-top:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .crud-operation-item {
+        position:
+          relative;
+
+        padding:
+          18px 20px;
+
+        border-right:
+          1px solid
+          var(--border-default);
+
+        background:
+          rgba(255,255,255,0.008);
+      }
+
+
+      .crud-operation-item:last-child {
+        border-right:
+          0;
+      }
+
+
+      .crud-operation-item.active {
+        background:
+          rgba(94,106,210,0.045);
+      }
+
+
+      .crud-operation-item > span {
+        display:
+          block;
+
+        margin-bottom:
+          10px;
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          8px;
+      }
+
+
+      .crud-operation-item strong {
+        display:
+          block;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          10px;
+
+        font-weight:
+          550;
+      }
+
+
+      .crud-operation-item small {
+        display:
+          block;
+
+        margin-top:
+          3px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          8px;
+      }
+
+
+      /* =======================================================
+         NOTE
+      ======================================================== */
+
+      .crud-note {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          10px;
+
+        margin-top:
+          16px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+
+        line-height:
+          1.5;
+      }
+
+
+      .crud-note-icon {
+        width:
+          21px;
+
+        height:
+          21px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        flex-shrink:
+          0;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.08);
+
+        border-radius:
+          50%;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          9px;
+      }
+
+
+      /* =======================================================
+         RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 800px) {
+
+        .crud-header {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            18px;
+        }
+
+
+        .crud-app-content {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .crud-form-panel {
+          border-right:
+            0;
+
+          border-bottom:
+            1px solid
+            var(--border-default);
+        }
+
+      }
+
+
+      @media (max-width: 600px) {
+
+        .crud-section {
+          padding:
+            90px 0;
+        }
+
+
+        .crud-table-panel {
+          padding:
+            20px 15px;
+        }
+
+
+        .crud-form-panel {
+          padding:
+            20px 15px;
+        }
+
+
+        .crud-operations {
+          grid-template-columns:
+            repeat(2, 1fr);
+        }
+
+
+        .crud-operation-item:nth-child(2) {
+          border-right:
+            0;
+        }
+
+
+        .crud-operation-item:nth-child(3),
+        .crud-operation-item:nth-child(4) {
+          border-top:
+            1px solid
+            var(--border-default);
+        }
+
+
+        .crud-table {
+          min-width:
+            520px;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 08 END
+    ======================================================== -->
+	
+	
+	    <!-- =======================================================
+         CHUNK 03
+         SELECTED WORK
+    ======================================================== -->
+
+    <section
+      class="work-section"
+      id="work"
+    >
+
+      <div class="container">
+
+        <!-- SECTION HEADER -->
+
+        <div class="work-header">
+
+          <div>
+
+            <div class="section-eyebrow">
+              <span class="eyebrow-line"></span>
+
+              <span>
+                Selected work
+              </span>
+            </div>
+
+            <h2 class="section-title">
+              Things I've
+              <span class="section-title-accent">
+                built.
+              </span>
+            </h2>
+
+          </div>
+
+
+          <p class="work-header-description">
+            A selection of software projects and digital
+            systems I've worked on across different domains.
+          </p>
+
+        </div>
+
+
+        <!-- ===================================================
+             PROJECT GRID
+        ==================================================== -->
+
+        <div class="projects-grid">
+
+
+          <!-- =================================================
+               PROJECT 01
+          ================================================== -->
+
+          <article
+            class="project-card project-featured"
+            data-project="pm-internship"
+          >
+
+            <div class="project-visual">
+
+              <!-- Optional project image area.
+                   Can be removed later without affecting
+                   the rest of the card. -->
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  01
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Government platform
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  01
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                PM Internship Scheme
+              </h3>
+
+
+              <p class="project-description">
+                A web-based platform supporting the Prime
+                Minister's Internship Scheme, built to manage
+                internship-related workflows and information.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>MySQL</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="pm-internship"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- =================================================
+               PROJECT 02
+          ================================================== -->
+
+          <article
+            class="project-card"
+            data-project="epfo"
+          >
+
+            <div class="project-visual">
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  02
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Digital portal
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  02
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                EPFO Accident Portal
+              </h3>
+
+
+              <p class="project-description">
+                A portal developed to support accident-related
+                workflows and digital processing for EPFO.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Java</span>
+                <span>Spring Boot</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="epfo"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- =================================================
+               PROJECT 03
+          ================================================== -->
+
+          <article
+            class="project-card"
+            data-project="cmss"
+          >
+
+            <div class="project-visual">
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  03
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Management system
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  03
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                CMSS
+              </h3>
+
+
+              <p class="project-description">
+                A digital system designed to support structured
+                management workflows and data-driven operations.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Next.js</span>
+                <span>Java</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="cmss"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- =================================================
+               PROJECT 04
+          ================================================== -->
+
+          <article
+            class="project-card"
+            data-project="gsi"
+          >
+
+            <div class="project-visual">
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  04
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Data platform
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  04
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                GSI OCBIS
+              </h3>
+
+
+              <p class="project-description">
+                A digital platform created for structured
+                information access and data-driven workflows.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Java</span>
+                <span>Spring Boot</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="gsi"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- =================================================
+               PROJECT 05
+          ================================================== -->
+
+          <article
+            class="project-card"
+            data-project="atlas"
+          >
+
+            <div class="project-visual">
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  05
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Data repository
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  05
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                Geochemical Atlas Repository
+              </h3>
+
+
+              <p class="project-description">
+                A repository-focused digital platform for
+                organizing and accessing geochemical information.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Java</span>
+                <span>Database</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="atlas"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- =================================================
+               PROJECT 06
+          ================================================== -->
+
+          <article
+            class="project-card"
+            data-project="ndmc"
+          >
+
+            <div class="project-visual">
+
+              <div class="project-placeholder">
+
+                <span class="project-placeholder-number">
+                  06
+                </span>
+
+                <span class="project-placeholder-label">
+                  Project preview
+                </span>
+
+              </div>
+
+
+              <div class="project-overlay">
+
+                <span class="project-category">
+                  Registration system
+                </span>
+
+                <span class="project-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="project-content">
+
+              <div class="project-topline">
+
+                <span class="project-index">
+                  06
+                </span>
+
+                <span class="project-status">
+                  Professional work
+                </span>
+
+              </div>
+
+
+              <h3 class="project-title">
+                NDMC Birth & Death Registration
+              </h3>
+
+
+              <p class="project-description">
+                A digital registration system focused on
+                structured citizen records and administrative
+                workflows.
+              </p>
+
+
+              <div class="project-tags">
+
+                <span>React</span>
+                <span>Java</span>
+                <span>Spring Boot</span>
+
+              </div>
+
+
+              <div class="project-footer">
+
+                <button
+                  class="project-link project-details-trigger"
+                  type="button"
+                  data-project-target="ndmc"
+                >
+                  <span>
+                    View project
+                  </span>
+
+                  <span>
+                    →
+                  </span>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+
+        <!-- ===================================================
+             CLIENT MESSAGE
+        ==================================================== -->
+
+        <div class="work-note">
+
+          <div class="work-note-icon">
+            ↳
+          </div>
+
+          <div>
+
+            <strong>
+              Want to see how I build?
+            </strong>
+
+            <p>
+              Explore the interactive demo below to see
+              how I approach real application workflows.
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 03 END
+    ======================================================== -->
+	
+	    <!-- =======================================================
+         CHUNK 04
+         SELECTED WORK STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         WORK SECTION
+      ======================================================== */
+
+      .work-section {
+        position: relative;
+
+        padding:
+          120px 0
+          130px;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .work-section::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 50%;
+
+        width: 1px;
+        height: 130px;
+
+        transform:
+          translateX(-50%);
+
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.08),
+            transparent
+          );
+      }
+
+
+      /* =======================================================
+         WORK HEADER
+      ======================================================== */
+
+      .work-header {
+        display: grid;
+
+        grid-template-columns:
+          1fr 360px;
+
+        align-items: end;
+
+        gap: 60px;
+
+        margin-bottom:
+          52px;
+      }
+
+
+      .work-header-description {
+        max-width:
+          350px;
+
+        margin-bottom:
+          4px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.7;
+      }
+
+
+      /* =======================================================
+         PROJECT GRID
+      ======================================================== */
+
+      .projects-grid {
+        display:
+          grid;
+
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap:
+          14px;
+      }
+
+
+      /* =======================================================
+         PROJECT CARD
+      ======================================================== */
+
+      .project-card {
+        position:
+          relative;
+
+        min-width:
+          0;
+
+        overflow:
+          hidden;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-large);
+
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.015)
+          );
+
+        box-shadow:
+          inset 0 1px 0
+          rgba(255,255,255,0.04);
+
+        transition:
+          transform 350ms var(--ease-out),
+          border-color 250ms ease,
+          background 250ms ease,
+          box-shadow 350ms var(--ease-out);
+      }
+
+
+      .project-card:hover {
+        transform:
+          translateY(-5px);
+
+        border-color:
+          var(--border-hover);
+
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255,255,255,0.06),
+            rgba(255,255,255,0.018)
+          );
+
+        box-shadow:
+          inset 0 1px 0
+          rgba(255,255,255,0.055),
+          0 20px 55px
+          rgba(0,0,0,0.18);
+      }
+
+
+      .project-featured {
+        grid-column:
+          1 / -1;
+      }
+
+
+      /* =======================================================
+         PROJECT VISUAL
+      ======================================================== */
+
+      .project-visual {
+        position:
+          relative;
+
+        height:
+          330px;
+
+        overflow:
+          hidden;
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+
+        background:
+          radial-gradient(
+            circle at 50% 40%,
+            rgba(94,106,210,0.09),
+            transparent 48%
+          ),
+          linear-gradient(
+            145deg,
+            #0d0d11,
+            #08080a
+          );
+      }
+
+
+      .project-featured .project-visual {
+        height:
+          390px;
+      }
+
+
+      /* =======================================================
+         OPTIONAL IMAGE PLACEHOLDER
+      ======================================================== */
+
+      .project-placeholder {
+        position:
+          absolute;
+
+        inset:
+          28px;
+
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        gap:
+          8px;
+
+        border:
+          1px dashed
+          rgba(255,255,255,0.10);
+
+        border-radius:
+          var(--radius-medium);
+
+        background:
+          linear-gradient(
+            135deg,
+            rgba(255,255,255,0.025),
+            rgba(255,255,255,0.008)
+          );
+
+        color:
+          var(--foreground-muted);
+
+        transition:
+          border-color 300ms ease,
+          background 300ms ease;
+      }
+
+
+      .project-card:hover
+      .project-placeholder {
+        border-color:
+          rgba(94,106,210,0.25);
+
+        background:
+          linear-gradient(
+            135deg,
+            rgba(94,106,210,0.045),
+            rgba(255,255,255,0.008)
+          );
+      }
+
+
+      .project-placeholder-number {
+        color:
+          rgba(255,255,255,0.16);
+
+        font-size:
+          48px;
+
+        line-height:
+          1;
+
+        font-weight:
+          650;
+
+        letter-spacing:
+          -0.06em;
+      }
+
+
+      .project-placeholder-label {
+        color:
+          rgba(255,255,255,0.28);
+
+        font-size:
+          10px;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.10em;
+      }
+
+
+      /* =======================================================
+         VISUAL DECORATION
+      ======================================================== */
+
+      .project-visual::before {
+        content:
+          "";
+
+        position:
+          absolute;
+
+        width:
+          240px;
+
+        height:
+          240px;
+
+        left:
+          50%;
+
+        top:
+          50%;
+
+        transform:
+          translate(-50%, -50%);
+
+        border-radius:
+          50%;
+
+        background:
+          radial-gradient(
+            circle,
+            rgba(94,106,210,0.10),
+            transparent 68%
+          );
+
+        filter:
+          blur(12px);
+
+        pointer-events:
+          none;
+      }
+
+
+      .project-visual::after {
+        content:
+          "";
+
+        position:
+          absolute;
+
+        inset:
+          0;
+
+        background:
+          linear-gradient(
+            120deg,
+            transparent 20%,
+            rgba(255,255,255,0.025) 50%,
+            transparent 80%
+          );
+
+        transform:
+          translateX(-100%);
+
+        transition:
+          transform 800ms var(--ease-out);
+
+        pointer-events:
+          none;
+      }
+
+
+      .project-card:hover
+      .project-visual::after {
+        transform:
+          translateX(100%);
+      }
+
+
+      /* =======================================================
+         PROJECT OVERLAY
+      ======================================================== */
+
+      .project-overlay {
+        position:
+          absolute;
+
+        left:
+          28px;
+
+        right:
+          28px;
+
+        bottom:
+          22px;
+
+        z-index:
+          3;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+      }
+
+
+      .project-category {
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        min-height:
+          28px;
+
+        padding:
+          0 10px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.08);
+
+        border-radius:
+          8px;
+
+        background:
+          rgba(5,5,6,0.62);
+
+        backdrop-filter:
+          blur(12px);
+
+        color:
+          rgba(255,255,255,0.60);
+
+        font-size:
+          10px;
+
+        font-weight:
+          500;
+
+        letter-spacing:
+          0.025em;
+      }
+
+
+      .project-arrow {
+        width:
+          32px;
+
+        height:
+          32px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.09);
+
+        border-radius:
+          50%;
+
+        background:
+          rgba(5,5,6,0.62);
+
+        backdrop-filter:
+          blur(12px);
+
+        color:
+          rgba(255,255,255,0.72);
+
+        font-size:
+          14px;
+
+        transition:
+          background 250ms ease,
+          color 250ms ease,
+          transform 300ms var(--ease-out);
+      }
+
+
+      .project-card:hover
+      .project-arrow {
+        background:
+          var(--accent);
+
+        color:
+          #ffffff;
+
+        transform:
+          translate(2px, -2px);
+      }
+
+
+      /* =======================================================
+         PROJECT CONTENT
+      ======================================================== */
+
+      .project-content {
+        padding:
+          25px 25px 24px;
+      }
+
+
+      .project-topline {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        gap:
+          12px;
+
+        margin-bottom:
+          16px;
+      }
+
+
+      .project-index {
+        color:
+          var(--accent-light);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+
+        letter-spacing:
+          0.04em;
+      }
+
+
+      .project-status {
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          10px;
+
+        font-weight:
+          450;
+      }
+
+
+      .project-title {
+        color:
+          var(--foreground);
+
+        font-size:
+          24px;
+
+        line-height:
+          1.15;
+
+        letter-spacing:
+          -0.035em;
+
+        font-weight:
+          600;
+      }
+
+
+      .project-description {
+        max-width:
+          650px;
+
+        margin-top:
+          12px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.7;
+      }
+
+
+      /* =======================================================
+         PROJECT TAGS
+      ======================================================== */
+
+      .project-tags {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        flex-wrap:
+          wrap;
+
+        gap:
+          6px;
+
+        margin-top:
+          20px;
+      }
+
+
+      .project-tags span {
+        min-height:
+          25px;
+
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        padding:
+          0 8px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.065);
+
+        border-radius:
+          7px;
+
+        background:
+          rgba(255,255,255,0.025);
+
+        color:
+          rgba(255,255,255,0.55);
+
+        font-size:
+          10px;
+
+        transition:
+          border-color 200ms ease,
+          color 200ms ease,
+          background 200ms ease;
+      }
+
+
+      .project-card:hover
+      .project-tags span {
+        border-color:
+          rgba(94,106,210,0.18);
+
+        color:
+          rgba(255,255,255,0.68);
+
+        background:
+          rgba(94,106,210,0.035);
+      }
+
+
+      /* =======================================================
+         PROJECT FOOTER
+      ======================================================== */
+
+      .project-footer {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          flex-end;
+
+        margin-top:
+          22px;
+
+        padding-top:
+          18px;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.05);
+      }
+
+
+      .project-link {
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        gap:
+          8px;
+
+        padding:
+          0;
+
+        background:
+          transparent;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          11px;
+
+        font-weight:
+          550;
+
+        cursor:
+          pointer;
+
+        transition:
+          color 200ms ease,
+          gap 250ms var(--ease-out);
+      }
+
+
+      .project-link:hover {
+        color:
+          var(--foreground);
+
+        gap:
+          12px;
+      }
+
+
+      .project-link span:last-child {
+        color:
+          var(--accent-light);
+
+        font-size:
+          15px;
+      }
+
+
+      /* =======================================================
+         WORK NOTE
+      ======================================================== */
+
+      .work-note {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          16px;
+
+        margin-top:
+          22px;
+
+        padding:
+          18px 20px;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.13);
+
+        border-radius:
+          var(--radius-medium);
+
+        background:
+          linear-gradient(
+            90deg,
+            rgba(94,106,210,0.055),
+            rgba(255,255,255,0.015)
+          );
+      }
+
+
+      .work-note-icon {
+        width:
+          38px;
+
+        height:
+          38px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        flex-shrink:
+          0;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.20);
+
+        border-radius:
+          10px;
+
+        background:
+          rgba(94,106,210,0.08);
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          17px;
+      }
+
+
+      .work-note strong {
+        display:
+          block;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          12px;
+
+        font-weight:
+          550;
+      }
+
+
+      .work-note p {
+        margin-top:
+          3px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          11px;
+
+        line-height:
+          1.5;
+      }
+
+
+      /* =======================================================
+         PROJECT RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 900px) {
+
+        .work-header {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            18px;
+        }
+
+
+        .work-header-description {
+          max-width:
+            560px;
+        }
+
+
+        .project-featured .project-visual {
+          height:
+            340px;
+        }
+
+
+        .project-visual {
+          height:
+            290px;
+        }
+
+      }
+
+
+      @media (max-width: 650px) {
+
+        .work-section {
+          padding:
+            90px 0
+            100px;
+        }
+
+
+        .projects-grid {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            12px;
+        }
+
+
+        .project-featured {
+          grid-column:
+            auto;
+        }
+
+
+        .project-featured .project-visual,
+        .project-visual {
+          height:
+            270px;
+        }
+
+
+        .project-placeholder {
+          inset:
+            18px;
+        }
+
+
+        .project-overlay {
+          left:
+            18px;
+
+          right:
+            18px;
+
+          bottom:
+            16px;
+        }
+
+
+        .project-content {
+          padding:
+            21px 20px 20px;
+        }
+
+
+        .project-title {
+          font-size:
+            21px;
+        }
+
+
+        .work-note {
+          align-items:
+            flex-start;
+        }
+
+      }
+
+
+      @media (max-width: 420px) {
+
+        .project-featured .project-visual,
+        .project-visual {
+          height:
+            235px;
+        }
+
+
+        .project-placeholder-number {
+          font-size:
+            38px;
+        }
+
+
+        .project-category {
+          font-size:
+            9px;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 04 END
+    ======================================================== -->
+	
+	    <!-- =======================================================
+         CHUNK 05
+         PROJECT DETAILS MODAL
+    ======================================================== -->
+
+    <div
+      class="project-modal"
+      id="projectModal"
+      aria-hidden="true"
+    >
+
+      <div
+        class="project-modal-backdrop"
+        data-modal-close
+      ></div>
+
+
+      <div
+        class="project-modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalProjectTitle"
+      >
+
+        <!-- MODAL HEADER -->
+
+        <div class="project-modal-header">
+
+          <span class="modal-project-number">
+            PROJECT
+          </span>
+
+          <button
+            class="modal-close"
+            type="button"
+            aria-label="Close project"
+            data-modal-close
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <!-- MODAL CONTENT -->
+
+        <div class="project-modal-content">
+
+          <span
+            class="modal-project-category"
+            id="modalProjectCategory"
+          >
+            Professional work
+          </span>
+
+
+          <h2
+            class="modal-project-title"
+            id="modalProjectTitle"
+          >
+            Project title
+          </h2>
+
+
+          <p
+            class="modal-project-description"
+            id="modalProjectDescription"
+          >
+            Project description will appear here.
+          </p>
+
+
+          <!-- TECHNOLOGIES -->
+
+          <div class="modal-block">
+
+            <span class="modal-block-label">
+              Technologies
+            </span>
+
+            <div
+              class="modal-tech-list"
+              id="modalProjectTech"
+            >
+            </div>
+
+          </div>
+
+
+          <!-- PROJECT LINKS -->
+
+          <div class="modal-block">
+
+            <span class="modal-block-label">
+              Project links
+            </span>
+
+            <div class="modal-actions">
+
+              <a
+                href="#"
+                class="modal-action primary"
+                id="modalGithubLink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  GitHub
+                </span>
+
+                <span>
+                  ↗
+                </span>
+              </a>
+
+
+              <a
+                href="#"
+                class="modal-action"
+                id="modalLiveLink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  Live demo
+                </span>
+
+                <span>
+                  ↗
+                </span>
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <!-- CLIENT NOTE -->
+
+          <div class="modal-client-note">
+
+            <span class="modal-client-note-icon">
+              ✓
+            </span>
+
+            <p>
+              Code and live project links can be added
+              when available.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         CHUNK 05 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         MODAL
+      ======================================================== */
+
+      .project-modal {
+        position:
+          fixed;
+
+        inset:
+          0;
+
+        z-index:
+          1000;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        padding:
+          20px;
+
+        visibility:
+          hidden;
+
+        opacity:
+          0;
+
+        pointer-events:
+          none;
+
+        transition:
+          opacity 250ms ease,
+          visibility 250ms ease;
+      }
+
+
+      .project-modal.is-open {
+        visibility:
+          visible;
+
+        opacity:
+          1;
+
+        pointer-events:
+          auto;
+      }
+
+
+      /* =======================================================
+         BACKDROP
+      ======================================================== */
+
+      .project-modal-backdrop {
+        position:
+          absolute;
+
+        inset:
+          0;
+
+        background:
+          rgba(0,0,0,0.72);
+
+        backdrop-filter:
+          blur(10px);
+      }
+
+
+      /* =======================================================
+         MODAL BOX
+      ======================================================== */
+
+      .project-modal-box {
+        position:
+          relative;
+
+        z-index:
+          2;
+
+        width:
+          min(680px, 100%);
+
+        max-height:
+          min(720px, 90vh);
+
+        overflow:
+          auto;
+
+        border:
+          1px solid
+          var(--border-hover);
+
+        border-radius:
+          var(--radius-large);
+
+        background:
+          linear-gradient(
+            145deg,
+            #111116,
+            #09090c
+          );
+
+        box-shadow:
+          0 30px 100px
+          rgba(0,0,0,0.55),
+          inset 0 1px 0
+          rgba(255,255,255,0.05);
+
+        transform:
+          translateY(20px)
+          scale(0.98);
+
+        transition:
+          transform 300ms var(--ease-out);
+      }
+
+
+      .project-modal.is-open
+      .project-modal-box {
+        transform:
+          translateY(0)
+          scale(1);
+      }
+
+
+      /* =======================================================
+         MODAL HEADER
+      ======================================================== */
+
+      .project-modal-header {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        padding:
+          20px 22px;
+
+        border-bottom:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .modal-project-number {
+        color:
+          var(--accent-light);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+
+        letter-spacing:
+          0.10em;
+      }
+
+
+      .modal-close {
+        width:
+          34px;
+
+        height:
+          34px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          9px;
+
+        background:
+          rgba(255,255,255,0.025);
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          22px;
+
+        line-height:
+          1;
+
+        cursor:
+          pointer;
+
+        transition:
+          background 200ms ease,
+          color 200ms ease,
+          border-color 200ms ease;
+      }
+
+
+      .modal-close:hover {
+        border-color:
+          var(--border-hover);
+
+        background:
+          rgba(255,255,255,0.06);
+
+        color:
+          var(--foreground);
+      }
+
+
+      /* =======================================================
+         MODAL CONTENT
+      ======================================================== */
+
+      .project-modal-content {
+        padding:
+          34px;
+      }
+
+
+      .modal-project-category {
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        min-height:
+          27px;
+
+        padding:
+          0 10px;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.20);
+
+        border-radius:
+          7px;
+
+        background:
+          rgba(94,106,210,0.06);
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          10px;
+
+        font-weight:
+          500;
+      }
+
+
+      .modal-project-title {
+        margin-top:
+          15px;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          clamp(30px, 5vw, 44px);
+
+        line-height:
+          1.05;
+
+        letter-spacing:
+          -0.05em;
+
+        font-weight:
+          620;
+      }
+
+
+      .modal-project-description {
+        max-width:
+          590px;
+
+        margin-top:
+          16px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          14px;
+
+        line-height:
+          1.75;
+      }
+
+
+      /* =======================================================
+         MODAL BLOCK
+      ======================================================== */
+
+      .modal-block {
+        margin-top:
+          32px;
+
+        padding-top:
+          24px;
+
+        border-top:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .modal-block-label {
+        display:
+          block;
+
+        margin-bottom:
+          12px;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+
+        font-weight:
+          600;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.08em;
+      }
+
+
+      /* =======================================================
+         TECH LIST
+      ======================================================== */
+
+      .modal-tech-list {
+        display:
+          flex;
+
+        flex-wrap:
+          wrap;
+
+        gap:
+          7px;
+      }
+
+
+      .modal-tech-item {
+        min-height:
+          29px;
+
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        padding:
+          0 10px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.08);
+
+        border-radius:
+          7px;
+
+        background:
+          rgba(255,255,255,0.025);
+
+        color:
+          rgba(255,255,255,0.65);
+
+        font-size:
+          10px;
+      }
+
+
+      /* =======================================================
+         MODAL ACTIONS
+      ======================================================== */
+
+      .modal-actions {
+        display:
+          flex;
+
+        flex-wrap:
+          wrap;
+
+        gap:
+          9px;
+      }
+
+
+      .modal-action {
+        min-height:
+          40px;
+
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        gap:
+          12px;
+
+        padding:
+          0 15px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          9px;
+
+        background:
+          rgba(255,255,255,0.025);
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          11px;
+
+        font-weight:
+          550;
+
+        transition:
+          transform 200ms ease,
+          border-color 200ms ease,
+          background 200ms ease,
+          color 200ms ease;
+      }
+
+
+      .modal-action:hover {
+        transform:
+          translateY(-2px);
+
+        border-color:
+          var(--border-hover);
+
+        background:
+          rgba(255,255,255,0.06);
+
+        color:
+          var(--foreground);
+      }
+
+
+      .modal-action.primary {
+        border-color:
+          rgba(94,106,210,0.35);
+
+        background:
+          var(--accent);
+
+        color:
+          #ffffff;
+      }
+
+
+      .modal-action.primary:hover {
+        background:
+          var(--accent-light);
+
+        color:
+          #ffffff;
+      }
+
+
+      /* =======================================================
+         CLIENT NOTE
+      ======================================================== */
+
+      .modal-client-note {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        gap:
+          10px;
+
+        margin-top:
+          30px;
+
+        padding:
+          13px;
+
+        border:
+          1px solid
+          rgba(255,255,255,0.05);
+
+        border-radius:
+          9px;
+
+        background:
+          rgba(255,255,255,0.018);
+      }
+
+
+      .modal-client-note-icon {
+        width:
+          24px;
+
+        height:
+          24px;
+
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          center;
+
+        flex-shrink:
+          0;
+
+        border-radius:
+          50%;
+
+        background:
+          rgba(94,106,210,0.12);
+
+        color:
+          var(--accent-light);
+
+        font-size:
+          11px;
+      }
+
+
+      .modal-client-note p {
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+
+        line-height:
+          1.5;
+      }
+
+
+      /* =======================================================
+         MODAL MOBILE
+      ======================================================== */
+
+      @media (max-width: 600px) {
+
+        .project-modal {
+          padding:
+            12px;
+        }
+
+
+        .project-modal-content {
+          padding:
+            26px 21px;
+        }
+
+
+        .project-modal-title {
+          font-size:
+            32px;
+        }
+
+
+        .project-modal-description {
+          font-size:
+            13px;
+        }
+
+
+        .modal-actions {
+          flex-direction:
+            column;
+        }
+
+
+        .modal-action {
+          width:
+            100%;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 05 END
+    ======================================================== -->
+	
+	
+	    <!-- =======================================================
+         CHUNK 11
+         CONTACT / HIRE ME
+    ======================================================== -->
+
+    <section
+      class="contact-section"
+      id="contact"
+    >
+
+      <div class="container">
+
+        <div class="contact-card">
+
+          <!-- LEFT -->
+
+          <div class="contact-main">
+
+            <div class="section-eyebrow">
+
+              <span class="eyebrow-line"></span>
+
+              <span>
+                Have a project?
+              </span>
+
+            </div>
+
+
+            <h2 class="contact-title">
+
+              Let's build
+              <span>
+                something useful.
+              </span>
+
+            </h2>
+
+
+            <p class="contact-description">
+
+              Looking for a developer to build a web
+              application, digital platform or custom
+              software solution?
+
+              <br><br>
+
+              Let's discuss your requirements.
+
+            </p>
+
+
+            <a
+              href="mailto:YOUR_EMAIL@example.com"
+              class="contact-primary-button"
+            >
+
+              <span>
+                Start a conversation
+              </span>
+
+              <span>
+                ↗
+              </span>
+
+            </a>
+
+          </div>
+
+
+          <!-- RIGHT -->
+
+          <div class="contact-links">
+
+            <div class="contact-links-heading">
+              Connect
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <a
+              href="mailto:YOUR_EMAIL@example.com"
+              class="contact-link"
+            >
+
+              <div>
+
+                <span class="contact-link-label">
+                  Email
+                </span>
+
+                <strong>
+                  YOUR_EMAIL@example.com
+                </strong>
+
+              </div>
+
+              <span class="contact-link-arrow">
+                ↗
+              </span>
+
+            </a>
+
+
+            <!-- GITHUB -->
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-link"
+            >
+
+              <div>
+
+                <span class="contact-link-label">
+                  GitHub
+                </span>
+
+                <strong>
+                  View code & repositories
+                </strong>
+
+              </div>
+
+              <span class="contact-link-arrow">
+                ↗
+              </span>
+
+            </a>
+
+
+            <!-- LINKEDIN -->
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-link"
+            >
+
+              <div>
+
+                <span class="contact-link-label">
+                  LinkedIn
+                </span>
+
+                <strong>
+                  Connect professionally
+                </strong>
+
+              </div>
+
+              <span class="contact-link-arrow">
+                ↗
+              </span>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             FOOTER
+        ==================================================== -->
+
+        <footer class="portfolio-footer">
+
+          <div class="footer-name">
+
+            <strong>
+              Dhyey Padia
+            </strong>
+
+            <span>
+              Software Engineer
+            </span>
+
+          </div>
+
+
+          <div class="footer-center">
+
+            Available for freelance projects
+
+          </div>
+
+
+          <div class="footer-right">
+
+            © 2026 Dhyey Padia
+
+          </div>
+
+        </footer>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CHUNK 11 STYLES
+    ======================================================== -->
+
+    <style>
+
+      /* =======================================================
+         CONTACT
+      ======================================================== */
+
+      .contact-section {
+        position:
+          relative;
+
+        padding:
+          120px 0 40px;
+
+        border-top:
+          1px solid
+          rgba(255,255,255,0.045);
+      }
+
+
+      .contact-card {
+        display:
+          grid;
+
+        grid-template-columns:
+          1.2fr 0.8fr;
+
+        min-height:
+          430px;
+
+        border:
+          1px solid
+          var(--border-default);
+
+        border-radius:
+          var(--radius-large);
+
+        overflow:
+          hidden;
+
+        background:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(94,106,210,0.12),
+            transparent 42%
+          ),
+          #09090c;
+      }
+
+
+      /* =======================================================
+         CONTACT MAIN
+      ======================================================== */
+
+      .contact-main {
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        justify-content:
+          center;
+
+        padding:
+          55px;
+
+        border-right:
+          1px solid
+          var(--border-default);
+      }
+
+
+      .contact-title {
+        max-width:
+          620px;
+
+        margin-top:
+          22px;
+
+        color:
+          var(--foreground);
+
+        font-size:
+          clamp(42px, 6vw, 72px);
+
+        line-height:
+          0.98;
+
+        letter-spacing:
+          -0.06em;
+
+        font-weight:
+          600;
+      }
+
+
+      .contact-title span {
+        display:
+          block;
+
+        color:
+          var(--accent-light);
+      }
+
+
+      .contact-description {
+        max-width:
+          500px;
+
+        margin-top:
+          25px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          13px;
+
+        line-height:
+          1.75;
+      }
+
+
+      /* =======================================================
+         PRIMARY BUTTON
+      ======================================================== */
+
+      .contact-primary-button {
+        display:
+          inline-flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        gap:
+          35px;
+
+        width:
+          210px;
+
+        min-height:
+          45px;
+
+        margin-top:
+          32px;
+
+        padding:
+          0 15px;
+
+        border:
+          1px solid
+          rgba(94,106,210,0.35);
+
+        border-radius:
+          9px;
+
+        background:
+          var(--accent);
+
+        color:
+          #ffffff;
+
+        font-size:
+          10px;
+
+        font-weight:
+          550;
+
+        text-decoration:
+          none;
+
+        transition:
+          transform 200ms ease,
+          background 200ms ease;
+      }
+
+
+      .contact-primary-button:hover {
+        transform:
+          translateY(-2px);
+
+        background:
+          var(--accent-light);
+      }
+
+
+      /* =======================================================
+         CONTACT LINKS
+      ======================================================== */
+
+      .contact-links {
+        display:
+          flex;
+
+        flex-direction:
+          column;
+
+        justify-content:
+          flex-end;
+
+        padding:
+          30px;
+      }
+
+
+      .contact-links-heading {
+        margin-bottom:
+          auto;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+
+        font-weight:
+          600;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.08em;
+      }
+
+
+      .contact-link {
+        display:
+          flex;
+
+        align-items:
+          center;
+
+        justify-content:
+          space-between;
+
+        gap:
+          20px;
+
+        padding:
+          20px 0;
+
+        border-top:
+          1px solid
+          var(--border-default);
+
+        color:
+          var(--foreground);
+
+        text-decoration:
+          none;
+
+        transition:
+          padding 200ms ease;
+      }
+
+
+      .contact-link:hover {
+        padding-left:
+          7px;
+      }
+
+
+      .contact-link-label {
+        display:
+          block;
+
+        margin-bottom:
+          6px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          8px;
+
+        text-transform:
+          uppercase;
+
+        letter-spacing:
+          0.06em;
+      }
+
+
+      .contact-link strong {
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          11px;
+
+        font-weight:
+          500;
+      }
+
+
+      .contact-link-arrow {
+        color:
+          var(--accent-light);
+
+        font-size:
+          15px;
+      }
+
+
+      /* =======================================================
+         FOOTER
+      ======================================================== */
+
+      .portfolio-footer {
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr auto 1fr;
+
+        align-items:
+          center;
+
+        gap:
+          20px;
+
+        padding:
+          30px 0 15px;
+
+        color:
+          var(--foreground-muted);
+
+        font-size:
+          9px;
+      }
+
+
+      .footer-name strong {
+        display:
+          block;
+
+        color:
+          var(--foreground-subtle);
+
+        font-size:
+          10px;
+
+        font-weight:
+          550;
+      }
+
+
+      .footer-name span {
+        display:
+          block;
+
+        margin-top:
+          3px;
+      }
+
+
+      .footer-center {
+        text-align:
+          center;
+      }
+
+
+      .footer-right {
+        text-align:
+          right;
+      }
+
+
+      /* =======================================================
+         RESPONSIVE
+      ======================================================== */
+
+      @media (max-width: 800px) {
+
+        .contact-card {
+          grid-template-columns:
+            1fr;
+        }
+
+
+        .contact-main {
+          padding:
+            40px 30px;
+
+          border-right:
+            0;
+
+          border-bottom:
+            1px solid
+            var(--border-default);
+        }
+
+
+        .contact-links {
+          padding:
+            25px 30px;
+        }
+
+
+        .contact-title {
+          font-size:
+            clamp(40px, 11vw, 65px);
+        }
+
+
+        .portfolio-footer {
+          grid-template-columns:
+            1fr;
+
+          gap:
+            12px;
+
+          text-align:
+            left;
+        }
+
+
+        .footer-center,
+        .footer-right {
+          text-align:
+            left;
+        }
+
+      }
+
+
+      @media (max-width: 500px) {
+
+        .contact-section {
+          padding:
+            90px 0 25px;
+        }
+
+
+        .contact-main {
+          padding:
+            35px 22px;
+        }
+
+
+        .contact-links {
+          padding:
+            20px 22px;
+        }
+
+
+        .contact-primary-button {
+          width:
+            100%;
+        }
+
+      }
+
+    </style>
+
+
+    <!-- =======================================================
+         CHUNK 11 END
+    ======================================================== -->
+	
+
+  </main>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================== -->
+
+  <script>
+
+    /* =========================================================
+       CHUNK 01 — NAVBAR
+    ========================================================== */
+
+    const navbar =
+      document.getElementById("navbar");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    const menuButton =
+      document.getElementById("menuButton");
+
+
+    /* =========================================================
+       NAVBAR SCROLL STATE
+    ========================================================== */
+
+    function updateNavbar() {
+
+      if (window.scrollY > 24) {
+
+        navbar.classList.add("scrolled");
+
+      } else {
+
+        navbar.classList.remove("scrolled");
+
+      }
+
+    }
+
+
+    window.addEventListener(
+      "scroll",
+      updateNavbar,
+      { passive: true }
+    );
+
+
+    updateNavbar();
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================== */
+
+    menuButton.addEventListener(
+      "click",
+      function () {
+
+        const isOpen =
+          navLinks.classList.toggle("open");
+
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen
+            ? "Close navigation"
+            : "Open navigation"
+        );
+
+      }
+    );
+
+
+    /* =========================================================
+       CLOSE MENU AFTER CLICK
+    ========================================================== */
+
+    navLinks
+      .querySelectorAll("a")
+      .forEach(function (link) {
+
+        link.addEventListener(
+          "click",
+          function () {
+
+            navLinks.classList.remove("open");
+
+            menuButton.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            menuButton.setAttribute(
+              "aria-label",
+              "Open navigation"
+            );
+
+          }
+        );
+
+      });
+
+
+    /* =========================================================
+       CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+    ========================================================== */
+
+    document.addEventListener(
+      "click",
+      function (event) {
+
+        const clickedInsideNav =
+          navLinks.contains(event.target);
+
+        const clickedMenu =
+          menuButton.contains(event.target);
+
+
+        if (
+          !clickedInsideNav &&
+          !clickedMenu
+        ) {
+
+          navLinks.classList.remove("open");
+
+          menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+          menuButton.setAttribute(
+            "aria-label",
+            "Open navigation"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       ESCAPE KEY
+    ========================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key === "Escape") {
+
+          navLinks.classList.remove("open");
+
+          menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+          menuButton.setAttribute(
+            "aria-label",
+            "Open navigation"
+          );
+
+        }
+
+      }
+    );
+/* =========================================================
+   CHUNK 06
+   PROJECT DATA + MODAL INTERACTION
+========================================================= */
+
+
+/* =========================================================
+   PROJECT DATA
+
+   GitHub and Live Demo are intentionally blank for now.
+   We can add the real links later.
+========================================================= */
+
+const projectData = {
+
+  "pm-internship": {
+
+    category:
+      "Government platform",
+
+    title:
+      "PM Internship Scheme",
+
+    description:
+      "A web-based platform supporting the Prime Minister's Internship Scheme, developed as part of professional software development work.",
+
+    technologies: [
+      "React",
+      "Java",
+      "Spring Boot",
+      "MySQL"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  },
+
+
+  "epfo": {
+
+    category:
+      "Digital portal",
+
+    title:
+      "EPFO Accident Portal",
+
+    description:
+      "A digital portal developed to support accident-related workflows and information management for EPFO.",
+
+    technologies: [
+      "React",
+      "Java",
+      "Spring Boot"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  },
+
+
+  "cmss": {
+
+    category:
+      "Management system",
+
+    title:
+      "CMSS",
+
+    description:
+      "A software system developed to support structured management workflows and digital operations.",
+
+    technologies: [
+      "React",
+      "Next.js",
+      "Java"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  },
+
+
+  "gsi": {
+
+    category:
+      "Data platform",
+
+    title:
+      "GSI OCBIS",
+
+    description:
+      "A digital platform developed for structured information access and data-driven workflows.",
+
+    technologies: [
+      "React",
+      "Java",
+      "Spring Boot"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  },
+
+
+  "atlas": {
+
+    category:
+      "Data repository",
+
+    title:
+      "Geochemical Atlas Repository",
+
+    description:
+      "A repository-focused digital platform for organizing and accessing geochemical information.",
+
+    technologies: [
+      "React",
+      "Java",
+      "Database"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  },
+
+
+  "ndmc": {
+
+    category:
+      "Registration system",
+
+    title:
+      "NDMC Birth & Death Registration",
+
+    description:
+      "A digital registration system focused on structured records and administrative workflows.",
+
+    technologies: [
+      "React",
+      "Java",
+      "Spring Boot"
+    ],
+
+    github:
+      "",
+
+    live:
+      ""
+
+  }
+
+};
+
+
+/* =========================================================
+   MODAL ELEMENTS
+========================================================= */
+
+const projectModal =
+  document.getElementById("projectModal");
+
+
+const modalTitle =
+  document.getElementById("modalProjectTitle");
+
+
+const modalCategory =
+  document.getElementById("modalProjectCategory");
+
+
+const modalDescription =
+  document.getElementById("modalProjectDescription");
+
+
+const modalTech =
+  document.getElementById("modalProjectTech");
+
+
+const modalGithub =
+  document.getElementById("modalGithubLink");
+
+
+const modalLive =
+  document.getElementById("modalLiveLink");
+
+
+/* =========================================================
+   OPEN PROJECT MODAL
+========================================================= */
+
+function openProjectModal(projectId) {
+
+  const project =
+    projectData[projectId];
+
+
+  if (!project) {
+
+    return;
+
+  }
+
+
+  /* Update title */
+
+  modalTitle.textContent =
+    project.title;
+
+
+  /* Update category */
+
+  modalCategory.textContent =
+    project.category;
+
+
+  /* Update description */
+
+  modalDescription.textContent =
+    project.description;
+
+
+  /* Clear old technologies */
+
+  modalTech.innerHTML =
+    "";
+
+
+  /* Add technologies */
+
+  project.technologies.forEach(
+    function(technology) {
+
+      const technologyElement =
+        document.createElement("span");
+
+
+      technologyElement.className =
+        "modal-tech-item";
+
+
+      technologyElement.textContent =
+        technology;
+
+
+      modalTech.appendChild(
+        technologyElement
+      );
+
+    }
+  );
+
+
+  /* =======================================================
+     GITHUB LINK
+  ======================================================== */
+
+  if (project.github) {
+
+    modalGithub.href =
+      project.github;
+
+    modalGithub.style.display =
+      "inline-flex";
+
+  }
+
+  else {
+
+    modalGithub.removeAttribute(
+      "href"
+    );
+
+    modalGithub.style.display =
+      "none";
+
+  }
+
+
+  /* =======================================================
+     LIVE DEMO LINK
+  ======================================================== */
+
+  if (project.live) {
+
+    modalLive.href =
+      project.live;
+
+    modalLive.style.display =
+      "inline-flex";
+
+  }
+
+  else {
+
+    modalLive.removeAttribute(
+      "href"
+    );
+
+    modalLive.style.display =
+      "none";
+
+  }
+
+
+  /* =======================================================
+     SHOW MODAL
+  ======================================================== */
+
+  projectModal.classList.add(
+    "is-open"
+  );
+
+
+  projectModal.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+
+
+  document.body.classList.add(
+    "modal-open"
+  );
+
+}
+
+
+/* =========================================================
+   CLOSE PROJECT MODAL
+========================================================= */
+
+function closeProjectModal() {
+
+  projectModal.classList.remove(
+    "is-open"
+  );
+
+
+  projectModal.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+
+  document.body.classList.remove(
+    "modal-open"
+  );
+
+}
+
+
+/* =========================================================
+   PROJECT BUTTONS
+========================================================= */
+
+const projectButtons =
+  document.querySelectorAll(
+    ".project-details-trigger"
+  );
+
+
+projectButtons.forEach(
+  function(button) {
+
+    button.addEventListener(
+      "click",
+      function() {
+
+        const projectId =
+          button.getAttribute(
+            "data-project-target"
+          );
+
+
+        openProjectModal(
+          projectId
+        );
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   CLOSE BUTTONS
+========================================================= */
+
+const modalCloseButtons =
+  document.querySelectorAll(
+    "[data-modal-close]"
+  );
+
+
+modalCloseButtons.forEach(
+  function(button) {
+
+    button.addEventListener(
+      "click",
+      function() {
+
+        closeProjectModal();
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   ESC KEY
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (
+      event.key === "Escape" &&
+      projectModal.classList.contains(
+        "is-open"
+      )
+    ) {
+
+      closeProjectModal();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   PREVENT MODAL CONTENT FROM CLOSING
+========================================================= */
+
+const modalBox =
+  document.querySelector(
+    ".project-modal-box"
+  );
+
+
+modalBox.addEventListener(
+  "click",
+  function(event) {
+
+    event.stopPropagation();
+
+  }
+);
+
+
+/* =========================================================
+   BODY SCROLL LOCK
+========================================================= */
+
+const modalStyle =
+  document.createElement("style");
+
+
+modalStyle.textContent = `
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+`;
+
+
+document.head.appendChild(
+  modalStyle
+);
+
+
+/* =========================================================
+   CHUNK 06 END
+========================================================= */
+
+
+/* =========================================================
+   CHUNK 09
+   CRUD FUNCTIONALITY
+========================================================= */
+
+
+/* =========================================================
+   CRUD ELEMENTS
+========================================================= */
+
+const crudForm =
+  document.getElementById("crudForm");
+
+
+const crudName =
+  document.getElementById("crudName");
+
+
+const crudEmail =
+  document.getElementById("crudEmail");
+
+
+const crudRole =
+  document.getElementById("crudRole");
+
+
+const crudSubmit =
+  document.getElementById("crudSubmit");
+
+
+const crudCancel =
+  document.getElementById("crudCancel");
+
+
+const crudTableBody =
+  document.getElementById("crudTableBody");
+
+
+const crudEmpty =
+  document.getElementById("crudEmpty");
+
+
+const crudCount =
+  document.getElementById("crudCount");
+
+
+/* =========================================================
+   STARTING DATA
+========================================================= */
+
+let crudUsers = [
+
+  {
+    id: 1,
+    name: "Rahul Mehta",
+    email: "rahul@example.com",
+    role: "Developer"
+  },
+
+  {
+    id: 2,
+    name: "Priya Shah",
+    email: "priya@example.com",
+    role: "Designer"
+  },
+
+  {
+    id: 3,
+    name: "Amit Patel",
+    email: "amit@example.com",
+    role: "Manager"
+  }
+
+];
+
+
+let editingUserId = null;
+
+
+/* =========================================================
+   RENDER USERS
+========================================================= */
+
+function renderCrudUsers() {
+
+  crudTableBody.innerHTML = "";
+
+
+  /* =======================================================
+     EMPTY STATE
+  ======================================================== */
+
+  if (crudUsers.length === 0) {
+
+    crudEmpty.classList.add(
+      "visible"
+    );
+
+  }
+
+  else {
+
+    crudEmpty.classList.remove(
+      "visible"
+    );
+
+  }
+
+
+  /* =======================================================
+     COUNT
+  ======================================================== */
+
+  const userCount =
+    crudUsers.length;
+
+
+  crudCount.textContent =
+    userCount +
+    (userCount === 1
+      ? " record"
+      : " records");
+
+
+  /* =======================================================
+     CREATE TABLE ROWS
+  ======================================================== */
+
+  crudUsers.forEach(
+    function(user) {
+
+      const row =
+        document.createElement("tr");
+
+
+      row.innerHTML = `
+
+        <td>
+          ${escapeCrudHTML(user.name)}
+        </td>
+
+        <td>
+          ${escapeCrudHTML(user.email)}
+        </td>
+
+        <td>
+
+          <span class="crud-role">
+            ${escapeCrudHTML(user.role)}
+          </span>
+
+        </td>
+
+        <td>
+
+          <div class="crud-row-actions">
+
+            <button
+              type="button"
+              class="crud-row-button"
+              data-edit-user="${user.id}"
+            >
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="crud-row-button delete"
+              data-delete-user="${user.id}"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </td>
+
+      `;
+
+
+      crudTableBody.appendChild(
+        row
+      );
+
+    }
+  );
+
+
+  /* =======================================================
+     UPDATE BUTTONS
+  ======================================================== */
+
+  const editButtons =
+    document.querySelectorAll(
+      "[data-edit-user]"
+    );
+
+
+  editButtons.forEach(
+    function(button) {
+
+      button.addEventListener(
+        "click",
+        function() {
+
+          const userId =
+            Number(
+              button.getAttribute(
+                "data-edit-user"
+              )
+            );
+
+
+          startCrudEdit(
+            userId
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+  /* =======================================================
+     DELETE BUTTONS
+  ======================================================== */
+
+  const deleteButtons =
+    document.querySelectorAll(
+      "[data-delete-user]"
+    );
+
+
+  deleteButtons.forEach(
+    function(button) {
+
+      button.addEventListener(
+        "click",
+        function() {
+
+          const userId =
+            Number(
+              button.getAttribute(
+                "data-delete-user"
+              )
+            );
+
+
+          deleteCrudUser(
+            userId
+          );
+
+        }
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeCrudHTML(value) {
+
+  const element =
+    document.createElement("div");
+
+
+  element.textContent =
+    value;
+
+
+  return element.innerHTML;
+
+}
+
+
+/* =========================================================
+   CREATE / UPDATE
+========================================================= */
+
+crudForm.addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+
+    const name =
+      crudName.value.trim();
+
+
+    const email =
+      crudEmail.value.trim();
+
+
+    const role =
+      crudRole.value;
+
+
+    /* =====================================================
+       BASIC VALIDATION
+    ====================================================== */
+
+    if (
+      !name ||
+      !email
+    ) {
+
+      return;
+
+    }
+
+
+    /* =====================================================
+       UPDATE EXISTING USER
+    ====================================================== */
+
+    if (
+      editingUserId !== null
+    ) {
+
+      crudUsers =
+        crudUsers.map(
+          function(user) {
+
+            if (
+              user.id ===
+              editingUserId
+            ) {
+
+              return {
+
+                id:
+                  user.id,
+
+                name:
+                  name,
+
+                email:
+                  email,
+
+                role:
+                  role
+
+              };
+
+            }
+
+
+            return user;
+
+          }
+        );
+
+
+      editingUserId =
+        null;
+
+
+      crudSubmit.innerHTML = `
+        <span>
+          Add user
+        </span>
+
+        <span>
+          +
+        </span>
+      `;
+
+
+      crudCancel.classList.remove(
+        "visible"
+      );
+
+    }
+
+
+    /* =====================================================
+       CREATE NEW USER
+    ====================================================== */
+
+    else {
+
+      const newUser = {
+
+        id:
+          Date.now(),
+
+        name:
+          name,
+
+        email:
+          email,
+
+        role:
+          role
+
+      };
+
+
+      crudUsers.push(
+        newUser
+      );
+
+    }
+
+
+    /* =====================================================
+       RESET FORM
+    ====================================================== */
+
+    crudForm.reset();
+
+
+    /* =====================================================
+       UPDATE TABLE
+    ====================================================== */
+
+    renderCrudUsers();
+
+  }
+);
+
+
+/* =========================================================
+   START EDIT
+========================================================= */
+
+function startCrudEdit(userId) {
+
+  const user =
+    crudUsers.find(
+      function(item) {
+
+        return item.id === userId;
+
+      }
+    );
+
+
+  if (!user) {
+
+    return;
+
+  }
+
+
+  editingUserId =
+    userId;
+
+
+  crudName.value =
+    user.name;
+
+
+  crudEmail.value =
+    user.email;
+
+
+  crudRole.value =
+    user.role;
+
+
+  crudSubmit.innerHTML = `
+
+    <span>
+      Update user
+    </span>
+
+    <span>
+      ✓
+    </span>
+
+  `;
+
+
+  crudCancel.classList.add(
+    "visible"
+  );
+
+
+  crudName.focus();
+
+}
+
+
+/* =========================================================
+   CANCEL EDIT
+========================================================= */
+
+crudCancel.addEventListener(
+  "click",
+  function() {
+
+    editingUserId =
+      null;
+
+
+    crudForm.reset();
+
+
+    crudSubmit.innerHTML = `
+
+      <span>
+        Add user
+      </span>
+
+      <span>
+        +
+      </span>
+
+    `;
+
+
+    crudCancel.classList.remove(
+      "visible"
+    );
+
+  }
+);
+
+
+/* =========================================================
+   DELETE USER
+========================================================= */
+
+function deleteCrudUser(userId) {
+
+  const user =
+    crudUsers.find(
+      function(item) {
+
+        return item.id === userId;
+
+      }
+    );
+
+
+  if (!user) {
+
+    return;
+
+  }
+
+
+  crudUsers =
+    crudUsers.filter(
+      function(item) {
+
+        return item.id !== userId;
+
+      }
+    );
+
+
+  /* =======================================================
+     CANCEL EDIT IF DELETED USER IS BEING EDITED
+  ======================================================== */
+
+  if (
+    editingUserId === userId
+  ) {
+
+    editingUserId =
+      null;
+
+
+    crudForm.reset();
+
+
+    crudSubmit.innerHTML = `
+
+      <span>
+        Add user
+      </span>
+
+      <span>
+        +
+      </span>
+
+    `;
+
+
+    crudCancel.classList.remove(
+      "visible"
+    );
+
+  }
+
+
+  /* =======================================================
+     UPDATE TABLE
+  ======================================================== */
+
+  renderCrudUsers();
+
+}
+
+
+/* =========================================================
+   INITIAL RENDER
+========================================================= */
+
+renderCrudUsers();
+
+
+/* =========================================================
+   CHUNK 09 END
+========================================================= */
+
+
+  </script>
+
+</body>
+</html>
